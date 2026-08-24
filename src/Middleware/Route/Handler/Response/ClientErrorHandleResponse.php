@@ -8,6 +8,8 @@ use Override;
 
 /**
  * @psalm-immutable
+ *
+ * @deprecated use ClientError\GeneralHandleResponse
  */
 final class ClientErrorHandleResponse extends AbstractHandleResponse
 {
