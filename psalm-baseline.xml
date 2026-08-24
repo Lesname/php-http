@@ -37,6 +37,18 @@
       <code><![CDATA[Override]]></code>
     </InvalidAttribute>
   </file>
+  <file src="src/Middleware/Route/Handler/Response/ClientError/GeneralHandleResponse.php">
+    <InvalidAttribute>
+      <code><![CDATA[Override]]></code>
+      <code><![CDATA[Override]]></code>
+    </InvalidAttribute>
+  </file>
+  <file src="src/Middleware/Route/Handler/Response/ClientError/NotFoundHandleResponse.php">
+    <InvalidAttribute>
+      <code><![CDATA[Override]]></code>
+      <code><![CDATA[Override]]></code>
+    </InvalidAttribute>
+  </file>
   <file src="src/Middleware/Route/Handler/Response/ClientErrorHandleResponse.php">
     <InvalidAttribute>
       <code><![CDATA[Override]]></code>
