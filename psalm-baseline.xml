@@ -79,6 +79,24 @@
       <code><![CDATA[Override]]></code>
     </InvalidAttribute>
   </file>
+  <file src="src/Middleware/Route/Handler/Response/Success/CreatedHandleResponse.php">
+    <InvalidAttribute>
+      <code><![CDATA[Override]]></code>
+      <code><![CDATA[Override]]></code>
+    </InvalidAttribute>
+  </file>
+  <file src="src/Middleware/Route/Handler/Response/Success/EmptyHandleResponse.php">
+    <InvalidAttribute>
+      <code><![CDATA[Override]]></code>
+      <code><![CDATA[Override]]></code>
+    </InvalidAttribute>
+  </file>
+  <file src="src/Middleware/Route/Handler/Response/Success/GeneralHandleResponse.php">
+    <InvalidAttribute>
+      <code><![CDATA[Override]]></code>
+      <code><![CDATA[Override]]></code>
+    </InvalidAttribute>
+  </file>
   <file src="src/Middleware/Route/Handler/Response/SuccessHandleResponse.php">
     <InvalidAttribute>
       <code><![CDATA[Override]]></code>
