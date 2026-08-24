@@ -8,6 +8,8 @@ use Override;
 
 /**
  * @psalm-immutable
+ *
+ * @deprecated use Success\CreatedHandleResponse
  */
 final class CreatedHandleResponse extends AbstractHandleResponse
 {

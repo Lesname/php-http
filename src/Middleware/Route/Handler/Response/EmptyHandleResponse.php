@@ -8,6 +8,8 @@ use Override;
 
 /**
  * @psalm-immutable
+ *
+ * @deprecated use Empty\GeneralHandleResponse
  */
 final class EmptyHandleResponse extends AbstractHandleResponse
 {
