@@ -19,6 +19,8 @@ final class EmptyHandleResponse extends AbstractHandleResponse
 
     /**
      * @param array<string, string> $headers
+     *
+     * @psalm-pure
      */
     public function __construct(array $headers = [])
     {

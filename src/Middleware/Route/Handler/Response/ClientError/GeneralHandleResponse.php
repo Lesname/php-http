@@ -17,6 +17,8 @@ final class GeneralHandleResponse extends AbstractHandleResponse implements Clie
 
     /**
      * @param array<string, string> $headers
+     *
+     * @psalm-pure
      */
     public function __construct(
         #[Override]

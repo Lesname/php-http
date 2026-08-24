@@ -18,6 +18,8 @@ final class ClientErrorHandleResponse extends AbstractHandleResponse
 
     /**
      * @param array<string, string> $headers
+     *
+     * @psalm-pure
      */
     public function __construct(
         #[Override]
