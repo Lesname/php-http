@@ -2,7 +2,7 @@
   "name": "lesname/http",
   "license": "MIT",
   "require": {
-    "php": "^8.5.0",
+    "php": "^8.6.0",
     "ext-ctype": "*",
 
     "psr/container": "^2.0.0",
@@ -16,9 +16,9 @@
   "require-dev": {
     "ext-intl": "*",
 
-    "lesname/token": "^0.4.0",
-    "lesname/documentor": "^0.7.2",
-    "lesname/validator": "^0.6.0",
+    "lesname/token": "^0.5.0",
+    "lesname/documentor": "^0.8.0",
+    "lesname/validator": "^0.7.0",
 
     "doctrine/dbal": "^4.0.0",
 
