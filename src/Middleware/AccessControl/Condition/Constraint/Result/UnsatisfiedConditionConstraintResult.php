@@ -57,6 +57,9 @@ final class UnsatisfiedConditionConstraintResult implements ConditionConstraintR
         return false;
     }
 
+    /**
+     * @psalm-capabilities read-props
+     */
     #[Override]
     public function getCategory(): ResultCategory
     {

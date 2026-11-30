@@ -80,7 +80,7 @@ final class ValidationMiddlewareTest extends TestCase
         $cache
             ->expects(self::once())
             ->method('get')
-            ->with(md5('validator:POST:/foo/bar'))
+            ->with('validator:POST:/foo/bar')
             ->willReturn($validator);
 
         $middleware = new ValidationMiddleware(
@@ -181,7 +181,7 @@ final class ValidationMiddlewareTest extends TestCase
         $cache
             ->expects(self::once())
             ->method('get')
-            ->with(md5('validator:POST:/foo/bar'))
+            ->with('validator:POST:/foo/bar')
             ->willReturn($validator);
 
         $translator = $this->createMock(TranslatorInterface::class);
@@ -248,7 +248,7 @@ final class ValidationMiddlewareTest extends TestCase
         $cache
             ->expects(self::once())
             ->method('get')
-            ->with(md5('validator:POST:/foo/bar'))
+            ->with('validator:POST:/foo/bar')
             ->willReturn(null);
 
         $translator = $this->createMock(TranslatorInterface::class);
@@ -323,13 +323,13 @@ final class ValidationMiddlewareTest extends TestCase
         $cache
             ->expects(self::once())
             ->method('get')
-            ->with(md5('validator:POST:/foo/bar'))
+            ->with('validator:POST:/foo/bar')
             ->willReturn(null);
 
         $cache
             ->expects(self::once())
             ->method('set')
-            ->with(md5('validator:POST:/foo/bar'), $validator);
+            ->with('validator:POST:/foo/bar', $validator);
 
         $route = $this->createMock(Route::class);
         $route

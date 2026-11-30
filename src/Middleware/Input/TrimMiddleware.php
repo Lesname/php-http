@@ -76,7 +76,6 @@ final class TrimMiddleware implements MiddlewareInterface
      */
     private function trimString(string $string): ?string
     {
-        // @phpstan-ignore possiblyImpure.functionCall
         $new = str_replace(' ', ' ', $string);
         $new = trim($new);
 

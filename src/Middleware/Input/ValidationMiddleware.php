@@ -156,8 +156,7 @@ final class ValidationMiddleware implements MiddlewareInterface
      */
     private function getValidatorFromRequest(ServerRequestInterface $request): Validator
     {
-        $routeKey = "{$request->getMethod()}:{$request->getUri()->getPath()}";
-        $cacheKey = md5("validator:{$routeKey}");
+        $cacheKey = "validator:{$request->getMethod()}:{$request->getUri()->getPath()}";
 
         $cached = $this->cache->get($cacheKey);
 
