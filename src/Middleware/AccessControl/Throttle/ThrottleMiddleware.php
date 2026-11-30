@@ -131,8 +131,6 @@ SQL;
 
     /**
      * @throws Exception
-     *
-     * @psalm-suppress MixedAssignment
      */
     private function isThrottled(ServerRequestInterface $request): bool
     {

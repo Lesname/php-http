@@ -53,8 +53,6 @@ final class TrimMiddleware implements MiddlewareInterface
      * @param array<mixed> $array
      *
      * @return array<mixed>
-     *
-     * @psalm-suppress MixedAssignment unknown value
      */
     private function trimArray(array $array): array
     {
