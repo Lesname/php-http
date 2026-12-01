@@ -4,14 +4,18 @@ declare(strict_types=1);
 
 namespace LesHttp\Middleware\AccessControl\Authentication\Adapter;
 
+use Psr\Container\ContainerInterface;
 use LesHttp\Middleware\AccessControl\Authentication\Adapter\Builder\AuthenticationAdapterBuilder;
 
+/**
+ * @deprecated
+ */
 final class AuthenticationAdapterHelper
 {
     /**
      * @param array<mixed> $config
      */
-    public static function fromConfig(array $config): AuthenticationAdapter
+    public static function fromConfig(ContainerInterface $container, array $config): AuthenticationAdapter
     {
         assert(is_string($config['builder']));
         assert(is_subclass_of($config['builder'], AuthenticationAdapterBuilder::class));
@@ -20,6 +24,6 @@ final class AuthenticationAdapterHelper
 
         assert(is_array($config['config']));
 
-        return $builder->build($config['config']);
+        return $builder->build($container, $config['config']);
     }
 }

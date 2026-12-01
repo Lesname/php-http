@@ -16,7 +16,7 @@
   "require-dev": {
     "ext-intl": "*",
 
-    "lesname/token": "^0.5.0",
+    "lesname/token": "^0.5.1",
     "lesname/documentor": "^0.8.0",
     "lesname/validator": "^0.7.0",
 
