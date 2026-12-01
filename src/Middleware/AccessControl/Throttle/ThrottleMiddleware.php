@@ -18,6 +18,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 use LesValueObject\Composite\ForeignReference;
 use Psr\Http\Message\ResponseFactoryInterface;
 use LesHttp\Middleware\AccessControl\Throttle\Parameter\By;
+use LesHttp\Middleware\AccessControl\Throttle\Parameter\Limit;
 
 final class ThrottleMiddleware implements MiddlewareInterface
 {
@@ -75,8 +76,11 @@ coalesce(
 )
 SQL;
 
+    /** @var array<Limit> */
+    private readonly array $limits;
+
     /**
-     * @param array<array{duration: int, points: int, action?: string, by?: By}> $limits
+     * @param array<array{duration: int, points: int, action?: string, by?: By}|Limit> $limits
      *
      * @psalm-mutation-free
      */
@@ -84,11 +88,22 @@ SQL;
         private readonly ResponseFactoryInterface $responseFactory,
         private readonly StreamFactoryInterface $streamFactory,
         private readonly Connection $connection,
-        private readonly array $limits,
+        array $limits,
         private readonly int $usageModifier,
         private readonly string $ipField = 'REMOTE_ADDR',
     ) {
         assert(count($limits) > 0);
+
+        $this->limits = array_map(
+            static function (array | Limit $limit): Limit {
+                if (is_array($limit)) {
+                    $limit = new Limit(...$limit);
+                }
+
+                return $limit;
+            },
+            $limits,
+        );
     }
 
     /**
@@ -183,8 +198,8 @@ SQL;
         foreach ($this->limits as $limit) {
             $limitBuilder = clone $builder;
 
-            if (isset($limit['action'])) {
-                if ($limit['action'] !== $this->getActionFromRequest($request)) {
+            if ($limit->action !== null) {
+                if ($limit->action !== $this->getActionFromRequest($request)) {
                     continue;
                 }
 
@@ -193,11 +208,11 @@ SQL;
                     ->setParameter('action', $this->getActionFromRequest($request));
             }
 
-            if (isset($limit['by'])) {
+            if ($limit->by !== null) {
                 if (
-                    ($limit['by'] === By::Identity && $identity === null)
+                    ($limit->by === By::Identity && $identity === null)
                     ||
-                    ($limit['by'] === By::Guest && $identity !== null)
+                    ($limit->by === By::Guest && $identity !== null)
                 ) {
                     continue;
                 }
@@ -205,12 +220,12 @@ SQL;
 
             $points = $limitBuilder
                 ->andWhere('requested_on >= :since')
-                ->setParameter('since', $now - ($limit['duration'] * 1_000))
+                ->setParameter('since', $now - ($limit->duration * 1_000))
                 ->fetchOne();
 
             assert((is_string($points) && ctype_digit($points)) || is_int($points));
 
-            if ($points >= $limit['points']) {
+            if ($points >= $limit->points) {
                 return true;
             }
         }
