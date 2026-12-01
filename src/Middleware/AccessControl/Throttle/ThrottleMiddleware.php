@@ -26,51 +26,24 @@ final class ThrottleMiddleware implements MiddlewareInterface
 greatest(
     coalesce(
         sum(
-            (
-                (
-                    case 
-                        when floor(response / 100) = 4 then 1 
-                        else 0 end
-                ) 
-                * 
-                4
-            ) 
-            + 
-            (
-                (
-                    case 
-                        when floor(response / 100) != 4 then 1 
-                        else 0
-                    end
-                )
-            )
+            case 
+                when floor(response / 100) = 4 then 4
+                else 1 
+            end
         ),
         0
     ) / 4, 
-    500
+    :history_start
 ) * :usage_modifier
 SQL;
 
     private const string SELECT_CURRENT_USAGE_QUERY = <<<'SQL'
 coalesce(
     sum(
-        (
-            (
-                case 
-                    when floor(response / 100) = 4 then 1 
-                    else 0 
-                end
-            ) * 4
-        ) 
-        + 
-        (
-            (
-                case 
-                    when floor(response / 100) != 4 then 1 
-                    else 0 
-                end
-            )
-        )
+        case 
+            when floor(response / 100) = 4 then 4
+            else 1
+        end
     ), 
     0
 )
@@ -91,6 +64,7 @@ SQL;
         array $limits,
         private readonly int $usageModifier,
         private readonly string $ipField = 'REMOTE_ADDR',
+        private readonly int $historyStart = 500,
     ) {
         assert(count($limits) > 0);
 
@@ -243,6 +217,7 @@ SQL;
 
         $historyUsageBuilder = clone $builder;
         $historyUsageBuilder->select(self::SELECT_HISTORY_USAGE_QUERY);
+        $historyUsageBuilder->setParameter('history_start', $this->historyStart);
         $historyUsageBuilder->setParameter('usage_modifier', $this->usageModifier);
 
         $currentUsageBuilder = clone $builder;

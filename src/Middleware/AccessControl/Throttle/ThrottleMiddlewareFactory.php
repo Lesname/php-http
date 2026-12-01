@@ -44,6 +44,9 @@ final class ThrottleMiddlewareFactory
         $usageModifier = $settings['usageModifier'] ?? 25;
         assert(is_int($usageModifier));
 
+        $historyStart = $settings['historyStart'] ?? 500;
+        assert(is_int($historyStart));
+
         return new ThrottleMiddleware(
             $responseFactory,
             $streamFactory,
@@ -51,6 +54,7 @@ final class ThrottleMiddlewareFactory
             $limits,
             $usageModifier,
             $ipField,
+            $historyStart,
         );
     }
 }
