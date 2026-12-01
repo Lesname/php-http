@@ -12,6 +12,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 use LesHttp\Middleware\Input\TrimMiddleware;
 use LesHttp\Handler\MiddlewarePipelineFactory;
 use LesHttp\Middleware\Route\RouterMiddleware;
+use LesHttp\Handler\Parameter\HandlerSettings;
 use LesHttp\Middleware\Response\CorsMiddleware;
 use LesHttp\Middleware\Route\NoRouteMiddleware;
 use LesHttp\Middleware\Locale\LocaleMiddleware;
@@ -42,15 +43,10 @@ use LesHttp\Middleware\AccessControl\Authorization\Constraint\NoOneAuthorization
 use LesHttp\Middleware\AccessControl\Authorization\Constraint\AnyOneAuthorizationConstraint;
 use LesHttp\Middleware\AccessControl\Authorization\Constraint\AnyIdentityAuthorizationConstraint;
 
-/**
- * @psalm-immutable
- */
 final class ConfigProvider
 {
     /**
      * @return array<string, mixed>
-     *
-     * @psalm-pure
      */
     public function __invoke(): array
     {
@@ -100,20 +96,22 @@ final class ConfigProvider
                 ],
             ],
             MiddlewarePipeline::class => [
-                CorsMiddleware::class,
-                CatchExceptionMiddleware::class,
-                AuthenticationMiddleware::class,
-                AnalyticsMiddleware::class,
-                ThrottleMiddleware::class,
-                RouterMiddleware::class,
-                NoRouteMiddleware::class,
-                JsonMiddleware::class,
-                TrimMiddleware::class,
-                LocaleMiddleware::class,
-                ValidationMiddleware::class,
-                AuthorizationMiddleware::class,
-                ConditionMiddleware::class,
-                DispatchMiddleware::class,
+                'handlers' => [
+                    new HandlerSettings(HandlerSettings::PRIO_CORS, CorsMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_CATCH, CatchExceptionMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_ANALYTICS, AnalyticsMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_AUTHENTICATION, AuthenticationMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_ROUTER, RouterMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_THROTTLE, ThrottleMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_NO_ROUTE, NoRouteMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_INPUT_DECODE, JsonMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_TRIM, TrimMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_LOCALE, LocaleMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_VALIDATION, ValidationMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_AUTHORIZATION, AuthorizationMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_CONDITION, ConditionMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_DISPATCH, DispatchMiddleware::class),
+                ],
             ],
         ];
     }
