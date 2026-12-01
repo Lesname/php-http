@@ -53,8 +53,6 @@ final class TrimMiddleware implements MiddlewareInterface
      * @param array<mixed> $array
      *
      * @return array<mixed>
-     *
-     * @psalm-suppress MixedAssignment unknown value
      */
     private function trimArray(array $array): array
     {
@@ -76,7 +74,6 @@ final class TrimMiddleware implements MiddlewareInterface
      */
     private function trimString(string $string): ?string
     {
-        // @phpstan-ignore possiblyImpure.functionCall
         $new = str_replace(' ', ' ', $string);
         $new = trim($new);
 

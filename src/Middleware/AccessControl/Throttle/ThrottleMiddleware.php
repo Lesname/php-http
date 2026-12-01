@@ -18,7 +18,6 @@ use Psr\Http\Server\RequestHandlerInterface;
 use LesValueObject\Composite\ForeignReference;
 use Psr\Http\Message\ResponseFactoryInterface;
 use LesHttp\Middleware\AccessControl\Throttle\Parameter\By;
-use LesDatabase\Query\Builder\Applier\Values\InsertValuesApplier;
 
 final class ThrottleMiddleware implements MiddlewareInterface
 {
@@ -132,8 +131,6 @@ SQL;
 
     /**
      * @throws Exception
-     *
-     * @psalm-suppress MixedAssignment
      */
     private function isThrottled(ServerRequestInterface $request): bool
     {

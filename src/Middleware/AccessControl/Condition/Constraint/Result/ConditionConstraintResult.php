@@ -12,12 +12,12 @@ use JsonSerializable;
 interface ConditionConstraintResult extends JsonSerializable
 {
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function isSatisfied(): bool;
 
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     public function getCategory(): ResultCategory;
 }

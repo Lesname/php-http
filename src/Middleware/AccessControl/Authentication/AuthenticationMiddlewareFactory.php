@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\AccessControl\Authentication;
 
 use Psr\Container\ContainerInterface;
-use LesHttp\Middleware\AccessControl\Authentication\Adapter\AuthenticationAdapterHelper;
+use LesHttp\Middleware\AccessControl\Authentication\Adapter\AuthenticationAdapter;
+use LesHttp\Middleware\AccessControl\Authentication\Adapter\Builder\AuthenticationAdapterBuilder;
 
 final class AuthenticationMiddlewareFactory
 {
@@ -22,9 +23,24 @@ final class AuthenticationMiddlewareFactory
         foreach ($config[AuthenticationMiddleware::class]['adapters'] as $adapter) {
             assert(is_array($adapter));
 
-            $adapters[] = AuthenticationAdapterHelper::fromConfig($adapter);
+            $adapters[] = $this->makeAdapter($container, $adapter);
         }
 
         return new AuthenticationMiddleware($adapters);
+    }
+
+    /**
+     * @param array<mixed> $config
+     */
+    private function makeAdapter(ContainerInterface $container, array $config): AuthenticationAdapter
+    {
+        assert(is_string($config['builder']));
+        assert(is_subclass_of($config['builder'], AuthenticationAdapterBuilder::class));
+
+        $builder = new $config['builder']();
+
+        assert(is_array($config['config']));
+
+        return $builder->build($container, $config['config']);
     }
 }

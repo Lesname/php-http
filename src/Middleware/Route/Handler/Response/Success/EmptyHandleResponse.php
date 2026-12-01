@@ -2,14 +2,15 @@
 
 declare(strict_types=1);
 
-namespace LesHttp\Middleware\Route\Handler\Response;
+namespace LesHttp\Middleware\Route\Handler\Response\Success;
 
 use Override;
+use LesHttp\Middleware\Route\Handler\Response\AbstractHandleResponse;
 
 /**
  * @psalm-immutable
  */
-final class EmptyHandleResponse extends AbstractHandleResponse
+final class EmptyHandleResponse extends AbstractHandleResponse implements SuccessHandleResponse
 {
     #[Override]
     public readonly int $code;
@@ -19,6 +20,8 @@ final class EmptyHandleResponse extends AbstractHandleResponse
 
     /**
      * @param array<string, string> $headers
+     *
+     * @psalm-pure
      */
     public function __construct(array $headers = [])
     {

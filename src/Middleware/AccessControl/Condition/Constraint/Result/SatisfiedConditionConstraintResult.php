@@ -21,7 +21,7 @@ final class SatisfiedConditionConstraintResult implements ConditionConstraintRes
     }
 
     /**
-     * @psalm-pure
+     * @psalm-capabilities read-props
      */
     #[Override]
     public function getCategory(): ResultCategory

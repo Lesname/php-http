@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.0.0-beta19@7e751c06a756fa64dc4c759c09fe4a173afcb433">
+<files psalm-version="7.24.1@a269933bc8bcd14d304a23c7ecb4a32efe8989c5">
   <file src="src/Handler/MiddlewarePipelineFactory.php">
     <MixedAssignment>
       <code><![CDATA[$handler]]></code>
@@ -15,10 +15,63 @@
       <code><![CDATA[$constraint]]></code>
     </MixedAssignment>
   </file>
+  <file src="src/Middleware/AccessControl/Authorization/AuthorizationMiddlewareFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($responseFactory instanceof ResponseFactoryInterface)]]></code>
+      <code><![CDATA[assert($streamFactory instanceof StreamFactoryInterface)]]></code>
+    </RedundantCondition>
+  </file>
+  <file src="src/Middleware/AccessControl/Condition/ConditionMiddlewareFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($responseFactory instanceof ResponseFactoryInterface)]]></code>
+      <code><![CDATA[assert($streamFactory instanceof StreamFactoryInterface)]]></code>
+      <code><![CDATA[assert($translator instanceof TranslatorInterface)]]></code>
+    </RedundantCondition>
+  </file>
+  <file src="src/Middleware/AccessControl/Throttle/ThrottleMiddlewareFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($connection instanceof Connection)]]></code>
+      <code><![CDATA[assert($responseFactory instanceof ResponseFactoryInterface)]]></code>
+      <code><![CDATA[assert($streamFactory instanceof StreamFactoryInterface)]]></code>
+    </RedundantCondition>
+  </file>
+  <file src="src/Middleware/Input/Decode/JsonMiddlewareFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($responseFactory instanceof ResponseFactoryInterface)]]></code>
+      <code><![CDATA[assert($streamFactory instanceof StreamFactoryInterface)]]></code>
+    </RedundantCondition>
+  </file>
   <file src="src/Middleware/Input/ValidationMiddleware.php">
     <MixedAssignment>
       <code><![CDATA[$cached]]></code>
     </MixedAssignment>
+  </file>
+  <file src="src/Middleware/Input/ValidationMiddlewareFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($cache instanceof CacheInterface)]]></code>
+      <code><![CDATA[assert($responseFactory instanceof ResponseFactoryInterface)]]></code>
+      <code><![CDATA[assert($routeInputDocumentor instanceof RouteInputDocumentor)]]></code>
+      <code><![CDATA[assert($streamFactory instanceof StreamFactoryInterface)]]></code>
+      <code><![CDATA[assert($translator instanceof TranslatorInterface)]]></code>
+    </RedundantCondition>
+  </file>
+  <file src="src/Middleware/Locale/LocaleMiddleware.php">
+    <RedundantConditionGivenDocblockType>
+      <code><![CDATA[assert(is_string($locale))]]></code>
+    </RedundantConditionGivenDocblockType>
+  </file>
+  <file src="src/Middleware/Response/CatchExceptionMiddlewareFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($logger instanceof LoggerInterface)]]></code>
+      <code><![CDATA[assert($responseFactory instanceof ResponseFactoryInterface)]]></code>
+      <code><![CDATA[assert($streamFactory instanceof StreamFactoryInterface)]]></code>
+    </RedundantCondition>
+  </file>
+  <file src="src/Middleware/Response/CorsMiddlewareFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($logger instanceof LoggerInterface)]]></code>
+      <code><![CDATA[assert($responseFactory instanceof ResponseFactoryInterface)]]></code>
+    </RedundantCondition>
   </file>
   <file src="src/Middleware/Route/DispatchMiddleware.php">
     <MixedAssignment>
@@ -26,52 +79,28 @@
       <code><![CDATA[$option]]></code>
     </MixedAssignment>
   </file>
+  <file src="src/Middleware/Route/DispatchMiddlewareFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($responseFactory instanceof ResponseFactoryInterface)]]></code>
+      <code><![CDATA[assert($streamFactory instanceof StreamFactoryInterface)]]></code>
+    </RedundantCondition>
+  </file>
   <file src="src/Middleware/Route/Exception/NoHandler.php">
     <ImpureMethodCall>
       <code><![CDATA[$this->request->getUri()]]></code>
       <code><![CDATA[$this->request->getUri()->getPath()]]></code>
     </ImpureMethodCall>
   </file>
-  <file src="src/Middleware/Route/Handler/Response/AbstractHandleResponse.php">
-    <InvalidAttribute>
-      <code><![CDATA[Override]]></code>
-    </InvalidAttribute>
+  <file src="src/Middleware/Route/NoRouteMiddlewareFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($responseFactory instanceof ResponseFactoryInterface)]]></code>
+      <code><![CDATA[assert($streamFactory instanceof StreamFactoryInterface)]]></code>
+    </RedundantCondition>
   </file>
-  <file src="src/Middleware/Route/Handler/Response/ClientErrorHandleResponse.php">
-    <InvalidAttribute>
-      <code><![CDATA[Override]]></code>
-      <code><![CDATA[Override]]></code>
-    </InvalidAttribute>
-  </file>
-  <file src="src/Middleware/Route/Handler/Response/CreatedHandleResponse.php">
-    <InvalidAttribute>
-      <code><![CDATA[Override]]></code>
-      <code><![CDATA[Override]]></code>
-    </InvalidAttribute>
-  </file>
-  <file src="src/Middleware/Route/Handler/Response/DynamicErrorHandleResponse.php">
-    <InvalidAttribute>
-      <code><![CDATA[Override]]></code>
-      <code><![CDATA[Override]]></code>
-    </InvalidAttribute>
-  </file>
-  <file src="src/Middleware/Route/Handler/Response/EmptyHandleResponse.php">
-    <InvalidAttribute>
-      <code><![CDATA[Override]]></code>
-      <code><![CDATA[Override]]></code>
-    </InvalidAttribute>
-  </file>
-  <file src="src/Middleware/Route/Handler/Response/ServerErrorHandleResponse.php">
-    <InvalidAttribute>
-      <code><![CDATA[Override]]></code>
-      <code><![CDATA[Override]]></code>
-    </InvalidAttribute>
-  </file>
-  <file src="src/Middleware/Route/Handler/Response/SuccessHandleResponse.php">
-    <InvalidAttribute>
-      <code><![CDATA[Override]]></code>
-      <code><![CDATA[Override]]></code>
-    </InvalidAttribute>
+  <file src="src/Middleware/Route/RouterMiddlewareFactory.php">
+    <RedundantCondition>
+      <code><![CDATA[assert($router instanceof Router)]]></code>
+    </RedundantCondition>
   </file>
   <file src="src/Router/RpcRouterFactory.php">
     <MixedArgumentTypeCoercion>

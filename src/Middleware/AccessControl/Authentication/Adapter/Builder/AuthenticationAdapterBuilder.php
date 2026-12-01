@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesHttp\Middleware\AccessControl\Authentication\Adapter\Builder;
 
+use Psr\Container\ContainerInterface;
 use LesHttp\Middleware\AccessControl\Authentication\Adapter\AuthenticationAdapter;
 
 /**
@@ -16,5 +17,5 @@ interface AuthenticationAdapterBuilder
      *
      * @psalm-impure
      */
-    public function build(array $config): AuthenticationAdapter;
+    public function build(ContainerInterface $container, array $config): AuthenticationAdapter;
 }
