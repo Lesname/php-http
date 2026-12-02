@@ -11,6 +11,6 @@ use Exception;
  *
  * @psalm-suppress MutableDependency
  */
-abstract class AbstractHttpException extends Exception
+abstract class AbstractHttpException extends Exception implements HttpException
 {
 }
