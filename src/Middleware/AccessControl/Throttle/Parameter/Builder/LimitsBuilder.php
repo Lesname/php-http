@@ -32,6 +32,9 @@ final class LimitsBuilder
         return new self(Duration::fromSeconds(60), 45);
     }
 
+    /**
+     * @deprecated use throttle limits on a route it self
+     */
     public function withAction(?string $action): self
     {
         return clone ($this, ['action' => $action]);
@@ -53,6 +56,9 @@ final class LimitsBuilder
         return clone ($this, ['multiples' => $multiples]);
     }
 
+    /**
+     * @return iterable<Limit>
+     */
     public function build(): iterable
     {
         yield new Limit($this->startDuration->seconds, $this->startPoints, $this->action, $this->by);
