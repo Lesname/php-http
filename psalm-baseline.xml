@@ -28,6 +28,15 @@
       <code><![CDATA[assert($translator instanceof TranslatorInterface)]]></code>
     </RedundantCondition>
   </file>
+  <file src="src/Middleware/AccessControl/Throttle/ThrottleMiddleware.php">
+    <DeprecatedProperty>
+      <code><![CDATA[$limit->action]]></code>
+      <code><![CDATA[$limit->action]]></code>
+    </DeprecatedProperty>
+    <MixedAssignment>
+      <code><![CDATA[$route]]></code>
+    </MixedAssignment>
+  </file>
   <file src="src/Middleware/AccessControl/Throttle/ThrottleMiddlewareFactory.php">
     <RedundantCondition>
       <code><![CDATA[assert($connection instanceof Connection)]]></code>

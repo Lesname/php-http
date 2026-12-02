@@ -177,7 +177,9 @@ SQL;
         foreach ($this->getLimits($request) as $limit) {
             $limitBuilder = clone $builder;
 
+            // @phpstan-ignore property.deprecated
             if ($limit->action !== null) {
+                // @phpstan-ignore property.deprecated
                 if ($limit->action !== $this->getActionFromRequest($request)) {
                     continue;
                 }
