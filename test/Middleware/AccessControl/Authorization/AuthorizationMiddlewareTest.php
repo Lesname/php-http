@@ -9,6 +9,7 @@ use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Http\Message\StreamInterface;
 use Psr\Http\Message\ResponseInterface;
+use LesHttp\Router\Route\Data\RouteData;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Http\Server\RequestHandlerInterface;
@@ -25,11 +26,16 @@ final class AuthorizationMiddlewareTest extends TestCase
 
         $constraint = $this->mockAuthorizationConstraint($request, true);
 
-        $route = $this->createMock(Route::class);
-        $route
-            ->method('getOption')
+        $options = $this->createMock(RouteData::class);
+        $options
+            ->method('get')
             ->with('authorizations')
             ->willReturn([$constraint::class]);
+
+        $route = $this->createMock(Route::class);
+        $route
+            ->method('getOptions')
+            ->willReturn($options);
 
         $request
             ->method('getAttribute')
@@ -64,9 +70,9 @@ final class AuthorizationMiddlewareTest extends TestCase
     {
         $request = $this->createMock(ServerRequestInterface::class);
 
-        $route = $this->createMock(Route::class);
-        $route
-            ->method('getOption')
+        $options = $this->createMock(RouteData::class);
+        $options
+            ->method('get')
             ->with('authorizations')
             ->willReturn(
                 [
@@ -83,6 +89,11 @@ final class AuthorizationMiddlewareTest extends TestCase
                     ),
                 ],
             );
+
+        $route = $this->createMock(Route::class);
+        $route
+            ->method('getOptions')
+            ->willReturn($options);
 
         $request
             ->method('getAttribute')
@@ -156,11 +167,16 @@ final class AuthorizationMiddlewareTest extends TestCase
             ->with(403)
             ->willReturn($response);
 
-        $route = $this->createMock(Route::class);
-        $route
-            ->method('getOption')
+        $options = $this->createMock(RouteData::class);
+        $options
+            ->method('get')
             ->with('authorizations')
             ->willReturn([$constraint::class]);
+
+        $route = $this->createMock(Route::class);
+        $route
+            ->method('getOptions')
+            ->willReturn($options);
 
         $request
             ->method('getAttribute')
@@ -212,9 +228,9 @@ final class AuthorizationMiddlewareTest extends TestCase
             ->with(403)
             ->willReturn($response);
 
-        $route = $this->createMock(Route::class);
-        $route
-            ->method('getOption')
+        $options = $this->createMock(RouteData::class);
+        $options
+            ->method('get')
             ->with('authorizations')
             ->willReturn(
                 [
@@ -231,6 +247,11 @@ final class AuthorizationMiddlewareTest extends TestCase
                     )
                 ]
             );
+
+        $route = $this->createMock(Route::class);
+        $route
+            ->method('getOptions')
+            ->willReturn($options);
 
         $request
             ->method('getAttribute')

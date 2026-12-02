@@ -18,9 +18,9 @@ use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Container\NotFoundExceptionInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Container\ContainerExceptionInterface;
-use LesHttp\Router\Route\Exception\OptionNotSet;
 use LesHttp\Middleware\Route\Exception\NoHandler;
 use LesHttp\Middleware\Route\Handler\RouteHandler;
+use LesHttp\Router\Route\Data\Exception\ValueNotSet;
 
 final class DispatchMiddleware implements MiddlewareInterface
 {
@@ -39,7 +39,7 @@ final class DispatchMiddleware implements MiddlewareInterface
      * @throws NoHandler
      * @throws NoRouteSet
      * @throws NotFoundExceptionInterface
-     * @throws OptionNotSet
+     * @throws ValueNotSet
      */
     #[Override]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
@@ -50,10 +50,12 @@ final class DispatchMiddleware implements MiddlewareInterface
             throw new NoRouteSet();
         }
 
-        if ($route->hasOption('handler')) {
-            $option = $route->getOption('handler');
-        } elseif ($route->hasOption('middleware')) {
-            $option = $route->getOption('middleware');
+        $options = $route->getOptions();
+
+        if ($options->has('handler')) {
+            $option = $options->get('handler');
+        } elseif ($options->has('middleware')) {
+            $option = $options->get('middleware');
         } else {
             throw new NoHandler($request);
         }

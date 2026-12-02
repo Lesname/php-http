@@ -25,6 +25,7 @@ use Psr\Container\ContainerExceptionInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
 use LesHttp\Router\Route\Exception\OptionNotSet;
 use LesDocumentor\Route\Input\RouteInputDocumentor;
+use LesHttp\Router\Route\Data\Exception\ValueNotSet;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use LesValidator\Builder\TypeDocumentValidatorBuilder;
 
@@ -177,14 +178,16 @@ final class ValidationMiddleware implements MiddlewareInterface
     }
 
     /**
-     * @throws OptionNotSet
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     * @throws ValueNotSet
      */
     private function getValidatorFromRoute(Route $route): Validator
     {
-        if ($route->hasOption('validator')) {
-            $optionValidator = $route->getOption('validator');
+        $options = $route->getOptions();
+
+        if ($options->has('validator')) {
+            $optionValidator = $options->get('validator');
 
             assert(is_string($optionValidator));
 
@@ -194,7 +197,7 @@ final class ValidationMiddleware implements MiddlewareInterface
             return $validator;
         }
 
-        $document = $this->routeInputDocumentor->document($route->toArray());
+        $document = $this->routeInputDocumentor->document($options->toArray());
 
         return (new TypeDocumentValidatorBuilder($document))
             ->build();

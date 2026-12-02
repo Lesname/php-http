@@ -16,7 +16,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use LesHttp\Middleware\Exception\NoRouteSet;
 use Psr\Http\Message\ResponseFactoryInterface;
-use LesHttp\Router\Route\Exception\OptionNotSet;
+use LesHttp\Router\Route\Data\Exception\ValueNotSet;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use LesHttp\Middleware\AccessControl\Condition\Constraint\ConditionConstraint;
 use LesHttp\Middleware\AccessControl\Condition\Constraint\Result\ConditionConstraintResult;
@@ -44,7 +44,7 @@ final class ConditionMiddleware implements MiddlewareInterface
     /**
      * @throws JsonException
      * @throws NoRouteSet
-     * @throws OptionNotSet
+     * @throws ValueNotSet
      */
     #[Override]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
@@ -55,7 +55,8 @@ final class ConditionMiddleware implements MiddlewareInterface
             throw new NoRouteSet();
         }
 
-        $conditions = $route->getOption('conditions');
+        $options = $route->getOptions();
+        $conditions = $options->get('conditions');
         assert(is_array($conditions));
 
         foreach ($conditions as $conditionKey) {

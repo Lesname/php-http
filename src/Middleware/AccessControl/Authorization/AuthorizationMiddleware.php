@@ -18,7 +18,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 use Psr\Container\NotFoundExceptionInterface;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
-use LesHttp\Router\Route\Exception\OptionNotSet;
+use LesHttp\Router\Route\Data\Exception\ValueNotSet;
 use LesHttp\Middleware\AccessControl\Authorization\Exception\UnhandledConstraint;
 use LesHttp\Middleware\AccessControl\Authorization\Constraint\Chain\ChainOperator;
 use LesHttp\Middleware\AccessControl\Authorization\Constraint\AuthorizationConstraint;
@@ -40,8 +40,8 @@ final class AuthorizationMiddleware implements MiddlewareInterface
      * @throws JsonException
      * @throws NoRouteSet
      * @throws NotFoundExceptionInterface
-     * @throws OptionNotSet
      * @throws UnhandledConstraint
+     * @throws ValueNotSet
      */
     #[Override]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
@@ -52,7 +52,8 @@ final class AuthorizationMiddleware implements MiddlewareInterface
             throw new NoRouteSet();
         }
 
-        $authorizations = $route->getOption('authorizations');
+        $options = $route->getOptions();
+        $authorizations = $options->get('authorizations');
         assert(is_array($authorizations));
 
         if (!$this->isAnyAllowed($request, $authorizations)) {

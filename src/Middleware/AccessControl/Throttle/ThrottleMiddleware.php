@@ -19,7 +19,7 @@ use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use LesValueObject\Composite\ForeignReference;
 use Psr\Http\Message\ResponseFactoryInterface;
-use LesHttp\Router\Route\Exception\OptionNotSet;
+use LesHttp\Router\Route\Data\Exception\ValueNotSet;
 use LesHttp\Middleware\AccessControl\Throttle\Parameter\By;
 use LesHttp\Middleware\AccessControl\Throttle\Parameter\Limit;
 
@@ -74,7 +74,7 @@ SQL;
         assert(count($limits) > 0);
 
         $this->limits = array_map(
-            static function (array | Limit $limit): Limit {
+            static function (array|Limit $limit): Limit {
                 if (is_array($limit)) {
                     $limit = new Limit(...$limit);
                 }
@@ -217,23 +217,28 @@ SQL;
     /**
      * @return iterable<Limit>
      *
-     * @throws OptionNotSet
+     * @throws ValueNotSet
      */
     private function getLimits(ServerRequestInterface $request): iterable
     {
         $route = $request->getAttribute('route');
 
-        if ($route instanceof Route && $route->hasOption(self::ROUTE_KEY)) {
-            $routeConfig = $route->getOption(self::ROUTE_KEY);
-            assert(is_array($routeConfig));
-            assert(is_iterable($routeConfig['limits']));
+        if ($route instanceof Route) {
+            $options = $route->getOptions();
 
-            foreach ($routeConfig['limits'] as $limit) {
-                if (!$limit instanceof Limit) {
-                    throw new RuntimeException();
+            if ($options->has(self::ROUTE_KEY)) {
+                $routeConfig = $options->get(self::ROUTE_KEY);
+
+                assert(is_array($routeConfig));
+                assert(is_iterable($routeConfig['limits']));
+
+                foreach ($routeConfig['limits'] as $limit) {
+                    if (!$limit instanceof Limit) {
+                        throw new RuntimeException();
+                    }
+
+                    yield $limit;
                 }
-
-                yield $limit;
             }
         }
 
