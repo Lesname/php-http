@@ -8,15 +8,10 @@ use Override;
 use Psr\Http\Message\ServerRequestInterface;
 use LesHttp\Middleware\AccessControl\Authorization\Constraint\AuthorizationConstraint;
 
-/**
- * @psalm-immutable
- */
 final class AuthorizationConstraintChain implements AuthorizationConstraint
 {
     /**
      * @param non-empty-list<AuthorizationConstraint> $constraints
-     *
-     * @psalm-pure
      */
     public function __construct(
         public readonly ChainOperator $operator,
