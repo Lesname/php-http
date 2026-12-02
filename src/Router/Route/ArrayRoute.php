@@ -5,33 +5,71 @@ declare(strict_types=1);
 namespace LesHttp\Router\Route;
 
 use Override;
+use LesHttp\Router\Route\Data\RouteData;
+use LesHttp\Router\Route\Data\ArrayRouteData;
 use LesHttp\Router\Route\Exception\OptionNotSet;
+use LesHttp\Router\Route\Data\Exception\ValueNotSet;
 
 /**
  * @psalm-immutable
  */
 final class ArrayRoute implements Route
 {
+    private readonly RouteData $options;
+
     /**
-     * @param array<mixed> $options
+     * @param non-empty-string $method,
+     * @param non-empty-string $path
+     * @param array<mixed>|RouteData $options
      */
-    public function __construct(private readonly array $options)
-    {}
+    public function __construct(
+        private readonly string $method,
+        private readonly string $path,
+        RouteData|array $options,
+    ) {
+        $this->options = is_array($options)
+            ? new ArrayRouteData($options)
+            : $options;
+    }
+
+    /**
+     * @return non-empty-string
+     */
+    #[Override]
+    public function getMethod(): string
+    {
+        return $this->method;
+    }
+
+    /**
+     * @return non-empty-string
+     */
+    #[Override]
+    public function getPath(): string
+    {
+        return $this->path;
+    }
+
+    #[Override]
+    public function getOptions(): RouteData
+    {
+        return $this->options;
+    }
 
     #[Override]
     public function getOption(string $key): mixed
     {
-        if (!array_key_exists($key, $this->options)) {
+        try {
+            return $this->getOptions()->get($key);
+        } catch (ValueNotSet) {
             throw new OptionNotSet($key);
         }
-
-        return $this->options[$key];
     }
 
     #[Override]
     public function hasOption(string $key): bool
     {
-        return array_key_exists($key, $this->options);
+        return $this->getOptions()->has($key);
     }
 
     /**
@@ -40,6 +78,6 @@ final class ArrayRoute implements Route
     #[Override]
     public function toArray(): array
     {
-        return $this->options;
+        return $this->getOptions()->toArray();
     }
 }
