@@ -7,8 +7,10 @@ namespace LesHttp\Middleware\AccessControl\Throttle;
 use Override;
 use Throwable;
 use JsonException;
+use RuntimeException;
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\Connection;
+use LesHttp\Router\Route\Route;
 use LesHttp\Response\ErrorResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -17,6 +19,7 @@ use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use LesValueObject\Composite\ForeignReference;
 use Psr\Http\Message\ResponseFactoryInterface;
+use LesHttp\Router\Route\Exception\OptionNotSet;
 use LesHttp\Middleware\AccessControl\Throttle\Parameter\By;
 use LesHttp\Middleware\AccessControl\Throttle\Parameter\Limit;
 
@@ -51,6 +54,8 @@ SQL;
 
     /** @var array<Limit> */
     private readonly array $limits;
+
+    public const string ROUTE_KEY = 'throttle';
 
     /**
      * @param array<array{duration: int, points: int, action?: string, by?: By}|Limit> $limits
@@ -169,7 +174,7 @@ SQL;
             return false;
         }
 
-        foreach ($this->limits as $limit) {
+        foreach ($this->getLimits($request) as $limit) {
             $limitBuilder = clone $builder;
 
             if ($limit->action !== null) {
@@ -205,6 +210,32 @@ SQL;
         }
 
         return false;
+    }
+
+    /**
+     * @return iterable<Limit>
+     *
+     * @throws OptionNotSet
+     */
+    private function getLimits(ServerRequestInterface $request): iterable
+    {
+        $route = $request->getAttribute('route');
+
+        if ($route instanceof Route && $route->hasOption(self::ROUTE_KEY)) {
+            $routeConfig = $route->getOption(self::ROUTE_KEY);
+            assert(is_array($routeConfig));
+            assert(is_iterable($routeConfig['limits']));
+
+            foreach ($routeConfig['limits'] as $limit) {
+                if (!$limit instanceof Limit) {
+                    throw new RuntimeException();
+                }
+
+                yield $limit;
+            }
+        }
+
+        yield from $this->limits;
     }
 
     /**
