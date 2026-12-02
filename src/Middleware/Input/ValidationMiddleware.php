@@ -149,11 +149,11 @@ final class ValidationMiddleware implements MiddlewareInterface
     }
 
     /**
-     * @throws NoRouteSet
-     * @throws NotFoundExceptionInterface
-     * @throws OptionNotSet
      * @throws ContainerExceptionInterface
      * @throws InvalidArgumentException
+     * @throws NoRouteSet
+     * @throws NotFoundExceptionInterface
+     * @throws ValueNotSet
      */
     private function getValidatorFromRequest(ServerRequestInterface $request): Validator
     {
