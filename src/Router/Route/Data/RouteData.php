@@ -20,6 +20,8 @@ interface RouteData
 
     public function try(string $id, mixed $default = null): mixed;
 
+    public function mergeWith(RouteData $other): RouteData;
+
     /**
      * @return array<mixed>
      */

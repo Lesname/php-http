@@ -10,7 +10,7 @@ use LesHttp\Router\Route\Data\Exception\ValueNotSet;
 /**
  * @psalm-immutable
  */
-final class ArrayRouteData implements RouteData
+final class ArrayRouteData extends AbstractRouteData
 {
     /**
      * @param array<mixed> $data
