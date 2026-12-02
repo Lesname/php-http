@@ -55,6 +55,8 @@ final class DispatchMiddleware implements MiddlewareInterface
         if ($options->has('handler')) {
             $option = $options->get('handler');
         } elseif ($options->has('middleware')) {
+            trigger_error('Use the `handler` option', E_USER_DEPRECATED);
+
             $option = $options->get('middleware');
         } else {
             throw new NoHandler($request);
