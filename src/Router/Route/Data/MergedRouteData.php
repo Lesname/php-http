@@ -7,6 +7,9 @@ namespace LesHttp\Router\Route\Data;
 use Override;
 use LesHttp\Router\Route\Data\Exception\ValueNotSet;
 
+/**
+ * @psalm-immutable
+ */
 final class MergedRouteData extends AbstractRouteData
 {
     /**
