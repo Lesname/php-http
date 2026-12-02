@@ -20,9 +20,7 @@ use Psr\Container\ContainerExceptionInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
 use LesHttp\Router\Route\Data\Exception\ValueNotSet;
 use LesHttp\Middleware\AccessControl\Authorization\Exception\UnhandledConstraint;
-use LesHttp\Middleware\AccessControl\Authorization\Constraint\Chain\ChainOperator;
 use LesHttp\Middleware\AccessControl\Authorization\Constraint\AuthorizationConstraint;
-use LesHttp\Middleware\AccessControl\Authorization\Constraint\Chain\AuthorizationConstraintChain;
 
 final class AuthorizationMiddleware implements MiddlewareInterface
 {
@@ -92,18 +90,6 @@ final class AuthorizationMiddleware implements MiddlewareInterface
     }
 
     /**
-     * @param array<mixed> $constraints
-     *
-     * @throws UnhandledConstraint
-     * @throws ContainerExceptionInterface
-     * @throws NotFoundExceptionInterface
-     */
-    private function areAllAllowed(ServerRequestInterface $request, array $constraints): bool
-    {
-        return array_all($constraints, fn($constraint) => $this->isConstraintAllowed($request, $constraint));
-    }
-
-    /**
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      * @throws UnhandledConstraint
@@ -116,13 +102,6 @@ final class AuthorizationMiddleware implements MiddlewareInterface
 
         if ($constraint instanceof AuthorizationConstraint) {
             return $constraint->isAllowed($request);
-        }
-
-        if ($constraint instanceof AuthorizationConstraintChain) {
-            return match ($constraint->operator) {
-                ChainOperator::And => $this->areAllAllowed($request, $constraint->constraints),
-                ChainOperator::Or => $this->isAnyAllowed($request, $constraint->constraints),
-            };
         }
 
         throw new UnhandledConstraint($constraint);
