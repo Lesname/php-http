@@ -15,8 +15,8 @@ final class HandlerSettings
     public const int PRIO_LOCALE = 40;
     public const int PRIO_TRIM = 50;
     public const int PRIO_INPUT_DECODE = 60;
-    public const int PRIO_NO_ROUTE = 70;
-    public const int PRIO_THROTTLE = 80;
+    public const int PRIO_THROTTLE = 70;
+    public const int PRIO_NO_ROUTE = 80;
     public const int PRIO_ROUTER = 90;
     public const int PRIO_AUTHENTICATION = 100;
     public const int PRIO_ANALYTICS = 110;
