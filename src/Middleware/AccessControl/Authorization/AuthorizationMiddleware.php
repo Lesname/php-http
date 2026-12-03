@@ -6,6 +6,7 @@ namespace LesHttp\Middleware\AccessControl\Authorization;
 
 use Override;
 use JsonException;
+use RuntimeException;
 use LesHttp\Router\Route\Route;
 use LesHttp\Response\ErrorResponse;
 use Psr\Container\ContainerInterface;
@@ -52,7 +53,10 @@ final class AuthorizationMiddleware implements MiddlewareInterface
 
         $options = $route->getOptions();
         $authorizations = $options->get('authorizations');
-        assert(is_array($authorizations));
+
+        if (!is_array($authorizations)) {
+            throw new RuntimeException();
+        }
 
         if (!$this->isAnyAllowed($request, $authorizations)) {
             $stream = $this
