@@ -229,15 +229,16 @@ SQL;
             if ($options->has(self::ROUTE_KEY)) {
                 $routeConfig = $options->get(self::ROUTE_KEY);
 
-                assert(is_array($routeConfig));
-                assert(is_iterable($routeConfig['limits']));
+                if (is_array($routeConfig)) {
+                    assert(is_iterable($routeConfig['limits']));
 
-                foreach ($routeConfig['limits'] as $limit) {
-                    if (!$limit instanceof Limit) {
-                        throw new RuntimeException();
+                    foreach ($routeConfig['limits'] as $limit) {
+                        if (!$limit instanceof Limit) {
+                            throw new RuntimeException();
+                        }
+
+                        yield $limit;
                     }
-
-                    yield $limit;
                 }
             }
         }
