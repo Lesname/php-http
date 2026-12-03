@@ -7,6 +7,7 @@ namespace LesHttp\Middleware\AccessControl\Condition;
 use Closure;
 use Override;
 use JsonException;
+use RuntimeException;
 use LesHttp\Router\Route\Route;
 use Psr\Container\ContainerInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -15,7 +16,9 @@ use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use LesHttp\Middleware\Exception\NoRouteSet;
+use Psr\Container\NotFoundExceptionInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
+use Psr\Container\ContainerExceptionInterface;
 use LesHttp\Router\Route\Data\Exception\ValueNotSet;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use LesHttp\Middleware\AccessControl\Condition\Constraint\ConditionConstraint;
@@ -24,26 +27,18 @@ use LesHttp\Middleware\AccessControl\Condition\Constraint\Result\UnsatisfiedCond
 
 final class ConditionMiddleware implements MiddlewareInterface
 {
-    /** @var Closure(string $key): ConditionConstraint */
-    private Closure $conditionContainer;
-
     public function __construct(
         private readonly ResponseFactoryInterface $responseFactory,
         private readonly StreamFactoryInterface $streamFactory,
         private readonly TranslatorInterface $translator,
-        ContainerInterface $container,
-    ) {
-        $this->conditionContainer = static function (string $key) use ($container): ConditionConstraint {
-            $condition = $container->get($key);
-            assert($condition instanceof ConditionConstraint);
-
-            return $condition;
-        };
-    }
+        private readonly ContainerInterface $container,
+    ) {}
 
     /**
+     * @throws ContainerExceptionInterface
      * @throws JsonException
      * @throws NoRouteSet
+     * @throws NotFoundExceptionInterface
      * @throws ValueNotSet
      */
     #[Override]
@@ -55,14 +50,9 @@ final class ConditionMiddleware implements MiddlewareInterface
             throw new NoRouteSet();
         }
 
-        $options = $route->getOptions();
-        $conditions = $options->get('conditions');
-        assert(is_array($conditions));
 
-        foreach ($conditions as $conditionKey) {
-            assert(is_string($conditionKey));
-
-            $result = ($this->conditionContainer)($conditionKey)->satisfies($request);
+        foreach ($this->getConditions($route) as $condition) {
+            $result = $condition->satisfies($request);
 
             if (!$result->isSatisfied()) {
                 $locale = $this->getUseLocale($request);
@@ -85,6 +75,37 @@ final class ConditionMiddleware implements MiddlewareInterface
         }
 
         return $handler->handle($request);
+    }
+
+    /**
+     * @return iterable<ConditionConstraint>
+     *
+     * @throws NotFoundExceptionInterface
+     * @throws ValueNotSet
+     * @throws ContainerExceptionInterface
+     */
+    private function getConditions(Route $route): iterable
+    {
+        $options = $route->getOptions();
+        $conditions = $options->get('conditions');
+
+        if (!is_array($conditions)) {
+            throw new RuntimeException();
+        }
+
+        foreach ($conditions as $condition) {
+            if (is_string($condition)) {
+                $condition = $this->container->get($condition);
+            }
+
+            if ($condition instanceof ConditionConstraint) {
+                yield $condition;
+
+                continue;
+            }
+
+            throw new RuntimeException();
+        }
     }
 
     private function translate(ConditionConstraintResult $result, string $locale): mixed
