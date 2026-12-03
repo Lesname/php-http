@@ -8,6 +8,7 @@ use LesHttp\Router\Router;
 use LesHttp\Router\RpcRouter;
 use LesHttp\Router\RpcRouterFactory;
 use LesHttp\Handler\MiddlewarePipeline;
+use LesHttp\Middleware\Input\IpMiddleware;
 use Psr\Http\Server\RequestHandlerInterface;
 use LesHttp\Middleware\Input\TrimMiddleware;
 use LesHttp\Handler\MiddlewarePipelineFactory;
@@ -17,6 +18,7 @@ use LesHttp\Middleware\Response\CorsMiddleware;
 use LesHttp\Middleware\Route\NoRouteMiddleware;
 use LesHttp\Middleware\Locale\LocaleMiddleware;
 use LesHttp\Middleware\Route\DispatchMiddleware;
+use LesHttp\Middleware\Input\IpMiddlewareFactory;
 use LesHttp\Middleware\Input\ValidationMiddleware;
 use LesHttp\Middleware\Input\Decode\JsonMiddleware;
 use LesHttp\Middleware\Analytics\AnalyticsMiddleware;
@@ -80,6 +82,7 @@ final class ConfigProvider
 
                     MiddlewarePipeline::class => MiddlewarePipelineFactory::class,
 
+                    IpMiddleware::class => IpMiddlewareFactory::class,
                     JsonMiddleware::class => JsonMiddlewareFactory::class,
                     AuthenticationMiddleware::class => AuthenticationMiddlewareFactory::class,
                     AuthorizationMiddleware::class => AuthorizationMiddlewareFactory::class,
@@ -99,13 +102,14 @@ final class ConfigProvider
                 'handlers' => [
                     new HandlerSettings(HandlerSettings::PRIO_CORS, CorsMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_CATCH, CatchExceptionMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_INPUT_PREPARE, IpMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_INPUT_PREPARE, TrimMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_ANALYTICS, AnalyticsMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_AUTHENTICATION, AuthenticationMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_ROUTER, RouterMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_NO_ROUTE, NoRouteMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_THROTTLE, ThrottleMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_INPUT_DECODE, JsonMiddleware::class),
-                    new HandlerSettings(HandlerSettings::PRIO_TRIM, TrimMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_LOCALE, LocaleMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_VALIDATION, ValidationMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_AUTHORIZATION, AuthorizationMiddleware::class),
