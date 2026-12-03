@@ -7,6 +7,7 @@ namespace LesHttp\Middleware\Input;
 use Override;
 use JsonException;
 use NumberFormatter;
+use RuntimeException;
 use LesValidator\Validator;
 use LesHttp\Router\Route\Route;
 use LesValidator\ValidateResult;
@@ -187,14 +188,19 @@ final class ValidationMiddleware implements MiddlewareInterface
         $options = $route->getOptions();
 
         if ($options->has('validator')) {
-            $optionValidator = $options->get('validator');
+            $validator = $options->get('validator');
 
-            assert(is_string($optionValidator));
+            if (is_string($validator)) {
+                $validator = $this->container->get($validator);
+            }
 
-            $validator = $this->container->get($optionValidator);
-            assert($validator instanceof Validator);
+            if ($validator instanceof Validator) {
+                return $validator;
+            }
 
-            return $validator;
+            if ($validator !== null) {
+                throw new RuntimeException(get_debug_type($validator));
+            }
         }
 
         $document = $this->routeInputDocumentor->document($options->toArray());
