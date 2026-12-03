@@ -50,30 +50,41 @@ final class DispatchMiddleware implements MiddlewareInterface
             throw new NoRouteSet();
         }
 
-        $options = $route->getOptions();
-
-        if ($options->has('handler')) {
-            $option = $options->get('handler');
-        } elseif ($options->has('middleware')) {
-            trigger_error('Use the `handler` option', E_USER_DEPRECATED);
-
-            $option = $options->get('middleware');
-        } else {
-            throw new NoHandler($request);
-        }
-
-        if (!is_string($option)) {
-            throw new RuntimeException();
-        }
-
-        $handler = $this->container->get($option);
+        $handler = $this->getHandler($request, $route);
 
         if ($handler instanceof RequestHandlerInterface) {
             return $handler->handle($request);
         }
 
-        if ($handler instanceof RouteHandler) {
-            return $this->handle($request, $route, $handler);
+        return $this->handle($request, $route, $handler);
+    }
+
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NoHandler
+     * @throws NotFoundExceptionInterface
+     * @throws ValueNotSet
+     */
+    private function getHandler(ServerRequestInterface $request, Route $route): RequestHandlerInterface|RouteHandler
+    {
+        $options = $route->getOptions();
+
+        if ($options->has('handler')) {
+            $handler = $options->get('handler');
+        } elseif ($options->has('middleware')) {
+            trigger_error('Use the `handler` option', E_USER_DEPRECATED);
+
+            $handler = $options->get('middleware');
+        } else {
+            throw new NoHandler($request);
+        }
+
+        if (is_string($handler)) {
+            $handler = $this->container->get($handler);
+        }
+
+        if ($handler instanceof RequestHandlerInterface || $handler instanceof RouteHandler) {
+            return $handler;
         }
 
         throw new RuntimeException(get_debug_type($handler) . ' is not a valid handler');
