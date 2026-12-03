@@ -141,6 +141,7 @@ SQL;
 
     /**
      * @throws Exception
+     * @throws ValueNotSet
      */
     private function isThrottledByLimits(ServerRequestInterface $request): bool
     {
@@ -167,11 +168,15 @@ SQL;
         $builder->select($pointSelect)->from('throttle_request');
 
         if ($identity !== null) {
-            $builder->andWhere('identity = :identity')->setParameter('identity', $identity);
+            $builder
+                ->andWhere('identity = :identity')
+                ->setParameter('identity', $identity);
         } elseif ($ip !== null) {
-            $builder->andWhere('ip = :ip')->setParameter('ip', $ip);
+            $builder
+                ->andWhere('ip = :ip')
+                ->setParameter('ip', $ip);
         } else {
-            return false;
+            throw new RuntimeException('No identity and ip detected');
         }
 
         foreach ($this->getLimits($request) as $limit) {
