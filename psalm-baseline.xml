@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <files psalm-version="7.27.0@9f975e58b1bce903057056221368dbe6dcf63e19">
+  <file src="src/Config/ConfigProvider.php">
+    <DeprecatedClass>
+      <code><![CDATA[ThrottleMiddleware::class]]></code>
+      <code><![CDATA[ThrottleMiddlewareFactory::class]]></code>
+    </DeprecatedClass>
+  </file>
   <file src="src/Middleware/AccessControl/Authentication/Adapter/BearerAuthenticationAdapter.php">
     <MixedArgumentTypeCoercion>
       <code><![CDATA[$claims]]></code>
@@ -18,20 +24,90 @@
       <code><![CDATA[assert($translator instanceof TranslatorInterface)]]></code>
     </RedundantCondition>
   </file>
+  <file src="src/Middleware/AccessControl/Throttle/Parameter/Builder/LimitsBuilder.php">
+    <DeprecatedClass>
+      <code><![CDATA[?By]]></code>
+      <code><![CDATA[?By]]></code>
+      <code><![CDATA[iterable<Limit>]]></code>
+      <code><![CDATA[new Limit(
+                $this->startDuration->seconds * $multiple['duration'],
+                $this->startPoints * $multiple['points'],
+                $this->action,
+                $this->by,
+            )]]></code>
+      <code><![CDATA[new Limit($this->startDuration->seconds, $this->startPoints, $this->action, $this->by)]]></code>
+    </DeprecatedClass>
+  </file>
+  <file src="src/Middleware/AccessControl/Throttle/Parameter/Limit.php">
+    <DeprecatedClass>
+      <code><![CDATA[public]]></code>
+    </DeprecatedClass>
+  </file>
+  <file src="src/Middleware/AccessControl/Throttle/Strategy/AdaptiveThrottleStrategyFactory.php">
+    <MixedArgumentTypeCoercion>
+      <code><![CDATA[$restrictions]]></code>
+    </MixedArgumentTypeCoercion>
+    <RedundantCondition>
+      <code><![CDATA[assert($clock instanceof ClockInterface)]]></code>
+      <code><![CDATA[assert($db instanceof Connection)]]></code>
+    </RedundantCondition>
+  </file>
   <file src="src/Middleware/AccessControl/Throttle/Strategy/PolicyThrottleStrategy.php">
     <RedundantCondition>
       <code><![CDATA[$restriction->target === Target::Ip]]></code>
     </RedundantCondition>
   </file>
+  <file src="src/Middleware/AccessControl/Throttle/Strategy/PolicyThrottleStrategyFactory.php">
+    <MixedArgumentTypeCoercion>
+      <code><![CDATA[$restrictions]]></code>
+    </MixedArgumentTypeCoercion>
+    <RedundantCondition>
+      <code><![CDATA[assert($clock instanceof ClockInterface)]]></code>
+      <code><![CDATA[assert($db instanceof Connection)]]></code>
+    </RedundantCondition>
+  </file>
   <file src="src/Middleware/AccessControl/Throttle/ThrottleMiddleware.php">
-    <DeprecatedProperty>
-      <code><![CDATA[$limit->action]]></code>
-      <code><![CDATA[$limit->action]]></code>
-    </DeprecatedProperty>
+    <DeprecatedClass>
+      <code><![CDATA[By::Guest]]></code>
+      <code><![CDATA[By::Identity]]></code>
+      <code><![CDATA[Limit]]></code>
+      <code><![CDATA[array<Limit>]]></code>
+      <code><![CDATA[array<array{duration: int, points: int, action?: string, by?: By}|Limit>]]></code>
+      <code><![CDATA[array<array{duration: int, points: int, action?: string, by?: By}|Limit>]]></code>
+      <code><![CDATA[array|Limit $limit]]></code>
+      <code><![CDATA[array|Limit $limit]]></code>
+      <code><![CDATA[iterable<Limit>]]></code>
+      <code><![CDATA[new Limit(...$limit)]]></code>
+    </DeprecatedClass>
   </file>
   <file src="src/Middleware/AccessControl/Throttle/ThrottleMiddlewareFactory.php">
+    <DeprecatedClass>
+      <code><![CDATA[ThrottleMiddleware]]></code>
+      <code><![CDATA[ThrottleMiddleware::class]]></code>
+      <code><![CDATA[ThrottleMiddleware::class]]></code>
+      <code><![CDATA[new ThrottleMiddleware(
+            $responseFactory,
+            $streamFactory,
+            $connection,
+            $limits,
+            $usageModifier,
+            $ipField,
+            $historyStart,
+        )]]></code>
+    </DeprecatedClass>
     <RedundantCondition>
       <code><![CDATA[assert($connection instanceof Connection)]]></code>
+      <code><![CDATA[assert($responseFactory instanceof ResponseFactoryInterface)]]></code>
+      <code><![CDATA[assert($streamFactory instanceof StreamFactoryInterface)]]></code>
+    </RedundantCondition>
+  </file>
+  <file src="src/Middleware/AccessControl/Throttle/ThrottleStrategyMiddlewareFactory.php">
+    <MixedArgumentTypeCoercion>
+      <code><![CDATA[$strategies]]></code>
+    </MixedArgumentTypeCoercion>
+    <RedundantCondition>
+      <code><![CDATA[assert($clock instanceof ClockInterface)]]></code>
+      <code><![CDATA[assert($db instanceof Connection)]]></code>
       <code><![CDATA[assert($responseFactory instanceof ResponseFactoryInterface)]]></code>
       <code><![CDATA[assert($streamFactory instanceof StreamFactoryInterface)]]></code>
     </RedundantCondition>
