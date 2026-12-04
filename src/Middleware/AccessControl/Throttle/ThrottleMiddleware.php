@@ -23,6 +23,9 @@ use LesHttp\Router\Route\Data\Exception\ValueNotSet;
 use LesHttp\Middleware\AccessControl\Throttle\Parameter\By;
 use LesHttp\Middleware\AccessControl\Throttle\Parameter\Limit;
 
+/**
+ * @deprecated
+ */
 final class ThrottleMiddleware implements MiddlewareInterface
 {
     private const string SELECT_HISTORY_USAGE_QUERY = <<<'SQL'
@@ -182,9 +185,7 @@ SQL;
         foreach ($this->getLimits($request) as $limit) {
             $limitBuilder = clone $builder;
 
-            // @phpstan-ignore property.deprecated
             if ($limit->action !== null) {
-                // @phpstan-ignore property.deprecated
                 if ($limit->action !== $this->getActionFromRequest($request)) {
                     continue;
                 }

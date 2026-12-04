@@ -11,6 +11,9 @@ use Psr\Container\NotFoundExceptionInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 
+/**
+ * @deprecated
+ */
 final class ThrottleMiddlewareFactory
 {
     /**

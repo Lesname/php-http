@@ -8,6 +8,9 @@ use Time\Duration;
 use LesHttp\Middleware\AccessControl\Throttle\Parameter\By;
 use LesHttp\Middleware\AccessControl\Throttle\Parameter\Limit;
 
+/**
+ * @deprecated
+ */
 final class LimitsBuilder
 {
     private readonly ?string $action = null;
