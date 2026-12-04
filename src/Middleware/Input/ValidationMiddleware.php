@@ -83,9 +83,6 @@ final class ValidationMiddleware implements MiddlewareInterface
         return $handler->handle($request);
     }
 
-    /**
-     * @psalm-suppress MixedAssignment
-     */
     private function getPreferredLanguage(ServerRequestInterface $request): string
     {
         $useLocale = $request->getAttribute('useLocale');

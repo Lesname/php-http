@@ -43,8 +43,6 @@ abstract class AbstractBasicRouteBuilder implements RouteBuilder
 
     /**
      * @param non-empty-string $key
-     *
-     * @psalm-suppress MixedAssignment
      */
     public function withAddedOption(string $key, mixed $value): self
     {
