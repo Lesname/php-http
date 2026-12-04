@@ -10,11 +10,6 @@ use LesValueObject\Composite\ForeignReference;
 
 abstract class AbstractIdentityAuthorizationConstraint implements AuthorizationConstraint
 {
-    /**
-     * @psalm-suppress MixedAssignment
-     *
-     * @psalm-impure
-     */
     #[Override]
     public function isAllowed(ServerRequestInterface $request): bool
     {
