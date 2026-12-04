@@ -20,7 +20,7 @@ final class AdaptiveThrottleStrategy implements ThrottleStrategy
     public const string ROUTE_THROTTLE_ADAPTIVE_RESTRICTIONS = 'throttleAdaptiveRestrictions';
 
     /**
-     * @param list<Restriction> $restricties
+     * @param array<Restriction> $restricties
      */
     public function __construct(
         private readonly ClockInterface $clock,

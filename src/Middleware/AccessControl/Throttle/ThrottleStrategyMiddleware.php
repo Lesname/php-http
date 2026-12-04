@@ -26,8 +26,8 @@ final class ThrottleStrategyMiddleware implements MiddlewareInterface
     public function __construct(
         private readonly ResponseFactoryInterface $responseFactory,
         private readonly StreamFactoryInterface $streamFactory,
-        private readonly Connection $connection,
         private readonly ClockInterface $clock,
+        private readonly Connection $db,
         private readonly array $strategies,
     ) {}
 
@@ -76,7 +76,7 @@ final class ThrottleStrategyMiddleware implements MiddlewareInterface
     {
         $now = $this->clock->now();
 
-        $builder = $this->connection->createQueryBuilder();
+        $builder = $this->db->createQueryBuilder();
         $builder
             ->setValue('path', ':path')
             ->setParameter('path', substr($request->getUri()->getPath(), 0, 255))

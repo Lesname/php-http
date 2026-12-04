@@ -20,7 +20,7 @@ final class PolicyThrottleStrategy implements ThrottleStrategy
     public const string ROUTE_THROTTLE_POLICY_RESTRICTIONS = 'throttlePolicyRestrictions';
 
     /**
-     * @param list<Restriction> $restricties
+     * @param array<Restriction> $restricties
      */
     public function __construct(
         private readonly ClockInterface $clock,
