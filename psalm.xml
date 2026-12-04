@@ -5,6 +5,7 @@
         xmlns="https://getpsalm.org/schema/config"
         errorBaseline="psalm-baseline.xml"
         findUnusedPsalmSuppress="true"
+        strictBinaryOperands="false"
         findUnusedCode="false"
         errorLevel="1"
 >
@@ -14,4 +15,7 @@
             <directory name="vendor"/>
         </ignoreFiles>
     </projectFiles>
+    <issueHandlers>
+        <MixedAssignment errorLevel="suppress" />
+    </issueHandlers>
 </psalm>

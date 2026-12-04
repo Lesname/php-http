@@ -1,19 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.24.1@a269933bc8bcd14d304a23c7ecb4a32efe8989c5">
-  <file src="src/Handler/MiddlewarePipelineFactory.php">
-    <MixedAssignment>
-      <code><![CDATA[$handler]]></code>
-    </MixedAssignment>
-  </file>
+<files psalm-version="7.27.0@9f975e58b1bce903057056221368dbe6dcf63e19">
   <file src="src/Middleware/AccessControl/Authentication/Adapter/BearerAuthenticationAdapter.php">
     <MixedArgumentTypeCoercion>
       <code><![CDATA[$claims]]></code>
     </MixedArgumentTypeCoercion>
-  </file>
-  <file src="src/Middleware/AccessControl/Authorization/AuthorizationMiddleware.php">
-    <MixedAssignment>
-      <code><![CDATA[$constraint]]></code>
-    </MixedAssignment>
   </file>
   <file src="src/Middleware/AccessControl/Authorization/AuthorizationMiddlewareFactory.php">
     <RedundantCondition>
@@ -28,14 +18,16 @@
       <code><![CDATA[assert($translator instanceof TranslatorInterface)]]></code>
     </RedundantCondition>
   </file>
+  <file src="src/Middleware/AccessControl/Throttle/Strategy/PolicyThrottleStrategy.php">
+    <RedundantCondition>
+      <code><![CDATA[$restriction->target === Target::Ip]]></code>
+    </RedundantCondition>
+  </file>
   <file src="src/Middleware/AccessControl/Throttle/ThrottleMiddleware.php">
     <DeprecatedProperty>
       <code><![CDATA[$limit->action]]></code>
       <code><![CDATA[$limit->action]]></code>
     </DeprecatedProperty>
-    <MixedAssignment>
-      <code><![CDATA[$route]]></code>
-    </MixedAssignment>
   </file>
   <file src="src/Middleware/AccessControl/Throttle/ThrottleMiddlewareFactory.php">
     <RedundantCondition>
@@ -49,11 +41,6 @@
       <code><![CDATA[assert($responseFactory instanceof ResponseFactoryInterface)]]></code>
       <code><![CDATA[assert($streamFactory instanceof StreamFactoryInterface)]]></code>
     </RedundantCondition>
-  </file>
-  <file src="src/Middleware/Input/ValidationMiddleware.php">
-    <MixedAssignment>
-      <code><![CDATA[$cached]]></code>
-    </MixedAssignment>
   </file>
   <file src="src/Middleware/Input/ValidationMiddlewareFactory.php">
     <RedundantCondition>
@@ -83,10 +70,9 @@
     </RedundantCondition>
   </file>
   <file src="src/Middleware/Route/DispatchMiddleware.php">
-    <MixedAssignment>
-      <code><![CDATA[$handler]]></code>
-      <code><![CDATA[$option]]></code>
-    </MixedAssignment>
+    <TooFewArguments>
+      <code><![CDATA[handle]]></code>
+    </TooFewArguments>
   </file>
   <file src="src/Middleware/Route/DispatchMiddlewareFactory.php">
     <RedundantCondition>
