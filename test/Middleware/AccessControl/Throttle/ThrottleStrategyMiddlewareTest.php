@@ -42,15 +42,15 @@ class ThrottleStrategyMiddlewareTest extends TestCase
 
         $streamFactory = $this->createMock(StreamFactoryInterface::class);
 
-        $connection = $this->createMock(Connection::class);
+        $db = $this->createMock(Connection::class);
 
         $clock = $this->createMock(ClockInterface::class);
 
         $middleware = new ThrottleStrategyMiddleware(
             $responseFactory,
             $streamFactory,
-            $connection,
             $clock,
+            $db,
             [
                 $fStrategy,
                 $sStrategy,
@@ -115,15 +115,15 @@ class ThrottleStrategyMiddlewareTest extends TestCase
             ->with($body)
             ->willReturnSelf();
 
-        $connection = $this->createMock(Connection::class);
+        $db = $this->createMock(Connection::class);
 
         $clock = $this->createMock(ClockInterface::class);
 
         $middleware = new ThrottleStrategyMiddleware(
             $responseFactory,
             $streamFactory,
-            $connection,
             $clock,
+            $db,
             [
                 $fStrategy,
                 $sStrategy,
