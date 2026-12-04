@@ -35,11 +35,17 @@ use LesHttp\Middleware\Response\CatchExceptionMiddlewareFactory;
 use LesHttp\Middleware\AccessControl\Throttle\ThrottleMiddleware;
 use LesHttp\Middleware\AccessControl\Condition\ConditionMiddleware;
 use LesHttp\Middleware\AccessControl\Throttle\ThrottleMiddlewareFactory;
+use LesHttp\Middleware\AccessControl\Throttle\ThrottleStrategyMiddleware;
 use LesHttp\Middleware\AccessControl\Condition\ConditionMiddlewareFactory;
 use LesHttp\Middleware\AccessControl\Authorization\AuthorizationMiddleware;
 use LesHttp\Middleware\AccessControl\Authentication\AuthenticationMiddleware;
+use LesHttp\Middleware\AccessControl\Throttle\Strategy\PolicyThrottleStrategy;
+use LesHttp\Middleware\AccessControl\Throttle\ThrottleStrategyMiddlewareFactory;
+use LesHttp\Middleware\AccessControl\Throttle\Strategy\AdaptiveThrottleStrategy;
 use LesHttp\Middleware\AccessControl\Authorization\AuthorizationMiddlewareFactory;
 use LesHttp\Middleware\AccessControl\Authentication\AuthenticationMiddlewareFactory;
+use LesHttp\Middleware\AccessControl\Throttle\Strategy\PolicyThrottleStrategyFactory;
+use LesHttp\Middleware\AccessControl\Throttle\Strategy\AdaptiveThrottleStrategyFactory;
 use LesHttp\Middleware\AccessControl\Authorization\Constraint\GuestAuthorizationConstraint;
 use LesHttp\Middleware\AccessControl\Authorization\Constraint\NoOneAuthorizationConstraint;
 use LesHttp\Middleware\AccessControl\Authorization\Constraint\AnyOneAuthorizationConstraint;
@@ -87,6 +93,7 @@ final class ConfigProvider
                     AuthenticationMiddleware::class => AuthenticationMiddlewareFactory::class,
                     AuthorizationMiddleware::class => AuthorizationMiddlewareFactory::class,
                     ConditionMiddleware::class => ConditionMiddlewareFactory::class,
+                    // @phpstan-ignore-next-line
                     ThrottleMiddleware::class => ThrottleMiddlewareFactory::class,
                     AnalyticsMiddleware::class => AnalyticsMiddlewareFactory::class,
                     ValidationMiddleware::class => ValidationMiddlewareFactory::class,
@@ -96,6 +103,11 @@ final class ConfigProvider
                     DispatchMiddleware::class => DispatchMiddlewareFactory::class,
                     NoRouteMiddleware::class => NoRouteMiddlewareFactory::class,
                     RouterMiddleware::class => RouterMiddlewareFactory::class,
+
+                    ThrottleStrategyMiddleware::class => ThrottleStrategyMiddlewareFactory::class,
+
+                    AdaptiveThrottleStrategy::class => AdaptiveThrottleStrategyFactory::class,
+                    PolicyThrottleStrategy::class => PolicyThrottleStrategyFactory::class,
                 ],
             ],
             MiddlewarePipeline::class => [
@@ -108,7 +120,7 @@ final class ConfigProvider
                     new HandlerSettings(HandlerSettings::PRIO_AUTHENTICATION, AuthenticationMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_ROUTER, RouterMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_NO_ROUTE, NoRouteMiddleware::class),
-                    new HandlerSettings(HandlerSettings::PRIO_THROTTLE, ThrottleMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_THROTTLE, ThrottleStrategyMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_INPUT_DECODE, JsonMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_LOCALE, LocaleMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_VALIDATION, ValidationMiddleware::class),
