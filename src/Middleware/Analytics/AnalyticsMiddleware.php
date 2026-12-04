@@ -127,6 +127,10 @@ final class AnalyticsMiddleware implements MiddlewareInterface
 
     private function getIpFromRequest(ServerRequestInterface $request): ?string
     {
+        if ($this->ipField !== 'REMOTE_ADDR') {
+            trigger_error('IP will be moved to ip middleware', E_USER_DEPRECATED);
+        }
+
         $ip = $request->getServerParams()[$this->ipField] ?? null;
         assert(is_string($ip) || is_null($ip));
 

@@ -8,14 +8,17 @@ use LesHttp\Router\Router;
 use LesHttp\Router\RpcRouter;
 use LesHttp\Router\RpcRouterFactory;
 use LesHttp\Handler\MiddlewarePipeline;
+use LesHttp\Middleware\Input\IpMiddleware;
 use Psr\Http\Server\RequestHandlerInterface;
 use LesHttp\Middleware\Input\TrimMiddleware;
 use LesHttp\Handler\MiddlewarePipelineFactory;
 use LesHttp\Middleware\Route\RouterMiddleware;
+use LesHttp\Handler\Parameter\HandlerSettings;
 use LesHttp\Middleware\Response\CorsMiddleware;
 use LesHttp\Middleware\Route\NoRouteMiddleware;
 use LesHttp\Middleware\Locale\LocaleMiddleware;
 use LesHttp\Middleware\Route\DispatchMiddleware;
+use LesHttp\Middleware\Input\IpMiddlewareFactory;
 use LesHttp\Middleware\Input\ValidationMiddleware;
 use LesHttp\Middleware\Input\Decode\JsonMiddleware;
 use LesHttp\Middleware\Analytics\AnalyticsMiddleware;
@@ -32,25 +35,26 @@ use LesHttp\Middleware\Response\CatchExceptionMiddlewareFactory;
 use LesHttp\Middleware\AccessControl\Throttle\ThrottleMiddleware;
 use LesHttp\Middleware\AccessControl\Condition\ConditionMiddleware;
 use LesHttp\Middleware\AccessControl\Throttle\ThrottleMiddlewareFactory;
+use LesHttp\Middleware\AccessControl\Throttle\ThrottleStrategyMiddleware;
 use LesHttp\Middleware\AccessControl\Condition\ConditionMiddlewareFactory;
 use LesHttp\Middleware\AccessControl\Authorization\AuthorizationMiddleware;
 use LesHttp\Middleware\AccessControl\Authentication\AuthenticationMiddleware;
+use LesHttp\Middleware\AccessControl\Throttle\Strategy\PolicyThrottleStrategy;
+use LesHttp\Middleware\AccessControl\Throttle\ThrottleStrategyMiddlewareFactory;
+use LesHttp\Middleware\AccessControl\Throttle\Strategy\AdaptiveThrottleStrategy;
 use LesHttp\Middleware\AccessControl\Authorization\AuthorizationMiddlewareFactory;
 use LesHttp\Middleware\AccessControl\Authentication\AuthenticationMiddlewareFactory;
+use LesHttp\Middleware\AccessControl\Throttle\Strategy\PolicyThrottleStrategyFactory;
+use LesHttp\Middleware\AccessControl\Throttle\Strategy\AdaptiveThrottleStrategyFactory;
 use LesHttp\Middleware\AccessControl\Authorization\Constraint\GuestAuthorizationConstraint;
 use LesHttp\Middleware\AccessControl\Authorization\Constraint\NoOneAuthorizationConstraint;
 use LesHttp\Middleware\AccessControl\Authorization\Constraint\AnyOneAuthorizationConstraint;
 use LesHttp\Middleware\AccessControl\Authorization\Constraint\AnyIdentityAuthorizationConstraint;
 
-/**
- * @psalm-immutable
- */
 final class ConfigProvider
 {
     /**
      * @return array<string, mixed>
-     *
-     * @psalm-pure
      */
     public function __invoke(): array
     {
@@ -84,10 +88,12 @@ final class ConfigProvider
 
                     MiddlewarePipeline::class => MiddlewarePipelineFactory::class,
 
+                    IpMiddleware::class => IpMiddlewareFactory::class,
                     JsonMiddleware::class => JsonMiddlewareFactory::class,
                     AuthenticationMiddleware::class => AuthenticationMiddlewareFactory::class,
                     AuthorizationMiddleware::class => AuthorizationMiddlewareFactory::class,
                     ConditionMiddleware::class => ConditionMiddlewareFactory::class,
+                    // @phpstan-ignore-next-line
                     ThrottleMiddleware::class => ThrottleMiddlewareFactory::class,
                     AnalyticsMiddleware::class => AnalyticsMiddlewareFactory::class,
                     ValidationMiddleware::class => ValidationMiddlewareFactory::class,
@@ -97,23 +103,31 @@ final class ConfigProvider
                     DispatchMiddleware::class => DispatchMiddlewareFactory::class,
                     NoRouteMiddleware::class => NoRouteMiddlewareFactory::class,
                     RouterMiddleware::class => RouterMiddlewareFactory::class,
+
+                    ThrottleStrategyMiddleware::class => ThrottleStrategyMiddlewareFactory::class,
+
+                    AdaptiveThrottleStrategy::class => AdaptiveThrottleStrategyFactory::class,
+                    PolicyThrottleStrategy::class => PolicyThrottleStrategyFactory::class,
                 ],
             ],
             MiddlewarePipeline::class => [
-                CorsMiddleware::class,
-                CatchExceptionMiddleware::class,
-                AuthenticationMiddleware::class,
-                AnalyticsMiddleware::class,
-                ThrottleMiddleware::class,
-                RouterMiddleware::class,
-                NoRouteMiddleware::class,
-                JsonMiddleware::class,
-                TrimMiddleware::class,
-                LocaleMiddleware::class,
-                ValidationMiddleware::class,
-                AuthorizationMiddleware::class,
-                ConditionMiddleware::class,
-                DispatchMiddleware::class,
+                'handlers' => [
+                    new HandlerSettings(HandlerSettings::PRIO_CORS, CorsMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_CATCH, CatchExceptionMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_INPUT_PREPARE, IpMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_INPUT_PREPARE, TrimMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_ANALYTICS, AnalyticsMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_AUTHENTICATION, AuthenticationMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_ROUTER, RouterMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_NO_ROUTE, NoRouteMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_THROTTLE, ThrottleStrategyMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_INPUT_DECODE, JsonMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_LOCALE, LocaleMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_VALIDATION, ValidationMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_AUTHORIZATION, AuthorizationMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_CONDITION, ConditionMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_DISPATCH, DispatchMiddleware::class),
+                ],
             ],
         ];
     }

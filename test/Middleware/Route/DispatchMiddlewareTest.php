@@ -8,6 +8,7 @@ use LesHttp\Router\Route\Route;
 use Psr\Container\ContainerInterface;
 use Psr\Http\Message\StreamInterface;
 use Psr\Http\Message\ResponseInterface;
+use LesHttp\Router\Route\Data\RouteData;
 use Psr\Http\Server\RequestHandlerInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\StreamFactoryInterface;
@@ -35,20 +36,27 @@ class DispatchMiddlewareTest extends TestCase
             ->with($request)
             ->willReturn($response);
 
-        $route = $this->createMock(Route::class);
-        $route
+        $options = $this->createMock(RouteData::class);
+        $options
             ->expects(self::exactly(2))
-            ->method('hasOption')
+            ->method('has')
             ->willReturnMap(
                 [
                     ['handler', false],
                     ['middleware', true],
                 ],
             );
-        $route
-            ->method('getOption')
+
+        $options
+            ->method('get')
             ->with('middleware')
             ->willReturn($requestHandler::class);
+
+
+        $route = $this->createMock(Route::class);
+        $route
+            ->method('getOptions')
+            ->willReturn($options);
 
         $request
             ->method('getAttribute')
@@ -107,14 +115,19 @@ class DispatchMiddlewareTest extends TestCase
             ->with($request, $route)
             ->willReturn($handleResponse);
 
-        $route
-            ->expects(self::once(2))
-            ->method('hasOption')
+        $options = $this->createMock(RouteData::class);
+        $options
+            ->expects(self::once())
+            ->method('has')
             ->willReturnMap([['handler', true]]);
-        $route
-            ->method('getOption')
+        $options
+            ->method('get')
             ->with('handler')
             ->willReturn($routeHandler::class);
+
+        $route
+            ->method('getOptions')
+            ->willReturn($options);
 
         $request
             ->method('getAttribute')

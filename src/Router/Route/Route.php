@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Router\Route;
 
 use LesHttp\Router\Route\Exception\OptionNotSet;
+use LesHttp\Router\Route\Data\RouteData;
 
 /**
  * @psalm-immutable
@@ -12,21 +13,33 @@ use LesHttp\Router\Route\Exception\OptionNotSet;
 interface Route
 {
     /**
+     * @return non-empty-string
+     */
+    public function getMethod(): string;
+
+    /**
+     * @return non-empty-string
+     */
+    public function getPath(): string;
+
+    /**
      * @throws OptionNotSet
      *
-     * @psalm-mutation-free
+     * @deprecated use getOptions()->get()
      */
     public function getOption(string $key): mixed;
 
     /**
-     * @psalm-mutation-free
+     * @deprecated use getOptions()->has()
      */
     public function hasOption(string $key): bool;
+
+    public function getOptions(): RouteData;
 
     /**
      * @return array<mixed>
      *
-     * @psalm-mutation-free
+     * @deprecated use getOptions()->toArray()
      */
     public function toArray(): array;
 }

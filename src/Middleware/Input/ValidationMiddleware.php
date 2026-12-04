@@ -7,6 +7,7 @@ namespace LesHttp\Middleware\Input;
 use Override;
 use JsonException;
 use NumberFormatter;
+use RuntimeException;
 use LesValidator\Validator;
 use LesHttp\Router\Route\Route;
 use LesValidator\ValidateResult;
@@ -25,6 +26,7 @@ use Psr\Container\ContainerExceptionInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
 use LesHttp\Router\Route\Exception\OptionNotSet;
 use LesDocumentor\Route\Input\RouteInputDocumentor;
+use LesHttp\Router\Route\Data\Exception\ValueNotSet;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use LesValidator\Builder\TypeDocumentValidatorBuilder;
 
@@ -81,9 +83,6 @@ final class ValidationMiddleware implements MiddlewareInterface
         return $handler->handle($request);
     }
 
-    /**
-     * @psalm-suppress MixedAssignment
-     */
     private function getPreferredLanguage(ServerRequestInterface $request): string
     {
         $useLocale = $request->getAttribute('useLocale');
@@ -148,11 +147,11 @@ final class ValidationMiddleware implements MiddlewareInterface
     }
 
     /**
-     * @throws NoRouteSet
-     * @throws NotFoundExceptionInterface
-     * @throws OptionNotSet
      * @throws ContainerExceptionInterface
      * @throws InvalidArgumentException
+     * @throws NoRouteSet
+     * @throws NotFoundExceptionInterface
+     * @throws ValueNotSet
      */
     private function getValidatorFromRequest(ServerRequestInterface $request): Validator
     {
@@ -177,24 +176,31 @@ final class ValidationMiddleware implements MiddlewareInterface
     }
 
     /**
-     * @throws OptionNotSet
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
+     * @throws ValueNotSet
      */
     private function getValidatorFromRoute(Route $route): Validator
     {
-        if ($route->hasOption('validator')) {
-            $optionValidator = $route->getOption('validator');
+        $options = $route->getOptions();
 
-            assert(is_string($optionValidator));
+        if ($options->has('validator')) {
+            $validator = $options->get('validator');
 
-            $validator = $this->container->get($optionValidator);
-            assert($validator instanceof Validator);
+            if (is_string($validator)) {
+                $validator = $this->container->get($validator);
+            }
 
-            return $validator;
+            if ($validator instanceof Validator) {
+                return $validator;
+            }
+
+            if ($validator !== null) {
+                throw new RuntimeException(get_debug_type($validator));
+            }
         }
 
-        $document = $this->routeInputDocumentor->document($route->toArray());
+        $document = $this->routeInputDocumentor->document($options->toArray());
 
         return (new TypeDocumentValidatorBuilder($document))
             ->build();

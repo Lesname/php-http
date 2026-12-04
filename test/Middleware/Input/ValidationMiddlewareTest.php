@@ -12,6 +12,7 @@ use Psr\SimpleCache\CacheInterface;
 use Psr\Container\ContainerInterface;
 use Psr\Http\Message\StreamInterface;
 use Psr\Http\Message\ResponseInterface;
+use LesHttp\Router\Route\Data\RouteData;
 use LesHttp\Middleware\Exception\NoRouteSet;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\StreamFactoryInterface;
@@ -331,16 +332,20 @@ final class ValidationMiddlewareTest extends TestCase
             ->method('set')
             ->with('validator:POST:/foo/bar', $validator);
 
-        $route = $this->createMock(Route::class);
-        $route
-            ->method('hasOption')
+        $options = $this->createMock(RouteData::class);
+        $options
+            ->method('has')
             ->with('validator')
             ->willReturn(true);
-
-        $route
-            ->method('getOption')
+        $options
+            ->method('get')
             ->with('validator')
             ->willReturn('fizbiz');
+
+        $route = $this->createMock(Route::class);
+        $route
+            ->method('getOptions')
+            ->willReturn($options);
 
         $request
             ->method('getAttribute')

@@ -7,8 +7,10 @@ namespace LesHttp\Middleware\AccessControl\Throttle;
 use Override;
 use Throwable;
 use JsonException;
+use RuntimeException;
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\Connection;
+use LesHttp\Router\Route\Route;
 use LesHttp\Response\ErrorResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -17,66 +19,49 @@ use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use LesValueObject\Composite\ForeignReference;
 use Psr\Http\Message\ResponseFactoryInterface;
+use LesHttp\Router\Route\Data\Exception\ValueNotSet;
 use LesHttp\Middleware\AccessControl\Throttle\Parameter\By;
+use LesHttp\Middleware\AccessControl\Throttle\Parameter\Limit;
 
+/**
+ * @deprecated
+ */
 final class ThrottleMiddleware implements MiddlewareInterface
 {
     private const string SELECT_HISTORY_USAGE_QUERY = <<<'SQL'
 greatest(
     coalesce(
         sum(
-            (
-                (
-                    case 
-                        when floor(response / 100) = 4 then 1 
-                        else 0 end
-                ) 
-                * 
-                4
-            ) 
-            + 
-            (
-                (
-                    case 
-                        when floor(response / 100) != 4 then 1 
-                        else 0
-                    end
-                )
-            )
+            case 
+                when floor(response / 100) = 4 then 4
+                else 1 
+            end
         ),
         0
     ) / 4, 
-    500
+    :history_start
 ) * :usage_modifier
 SQL;
 
     private const string SELECT_CURRENT_USAGE_QUERY = <<<'SQL'
 coalesce(
     sum(
-        (
-            (
-                case 
-                    when floor(response / 100) = 4 then 1 
-                    else 0 
-                end
-            ) * 4
-        ) 
-        + 
-        (
-            (
-                case 
-                    when floor(response / 100) != 4 then 1 
-                    else 0 
-                end
-            )
-        )
+        case 
+            when floor(response / 100) = 4 then 4
+            else 1
+        end
     ), 
     0
 )
 SQL;
 
+    /** @var array<Limit> */
+    private readonly array $limits;
+
+    public const string ROUTE_KEY = 'throttle';
+
     /**
-     * @param array<array{duration: int, points: int, action?: string, by?: By}> $limits
+     * @param array<array{duration: int, points: int, action?: string, by?: By}|Limit> $limits
      *
      * @psalm-mutation-free
      */
@@ -84,11 +69,23 @@ SQL;
         private readonly ResponseFactoryInterface $responseFactory,
         private readonly StreamFactoryInterface $streamFactory,
         private readonly Connection $connection,
-        private readonly array $limits,
+        array $limits,
         private readonly int $usageModifier,
         private readonly string $ipField = 'REMOTE_ADDR',
+        private readonly int $historyStart = 500,
     ) {
         assert(count($limits) > 0);
+
+        $this->limits = array_map(
+            static function (array|Limit $limit): Limit {
+                if (is_array($limit)) {
+                    $limit = new Limit(...$limit);
+                }
+
+                return $limit;
+            },
+            $limits,
+        );
     }
 
     /**
@@ -147,6 +144,7 @@ SQL;
 
     /**
      * @throws Exception
+     * @throws ValueNotSet
      */
     private function isThrottledByLimits(ServerRequestInterface $request): bool
     {
@@ -173,18 +171,22 @@ SQL;
         $builder->select($pointSelect)->from('throttle_request');
 
         if ($identity !== null) {
-            $builder->andWhere('identity = :identity')->setParameter('identity', $identity);
+            $builder
+                ->andWhere('identity = :identity')
+                ->setParameter('identity', $identity);
         } elseif ($ip !== null) {
-            $builder->andWhere('ip = :ip')->setParameter('ip', $ip);
+            $builder
+                ->andWhere('ip = :ip')
+                ->setParameter('ip', $ip);
         } else {
-            return false;
+            throw new RuntimeException('No identity and ip detected');
         }
 
-        foreach ($this->limits as $limit) {
+        foreach ($this->getLimits($request) as $limit) {
             $limitBuilder = clone $builder;
 
-            if (isset($limit['action'])) {
-                if ($limit['action'] !== $this->getActionFromRequest($request)) {
+            if ($limit->action !== null) {
+                if ($limit->action !== $this->getActionFromRequest($request)) {
                     continue;
                 }
 
@@ -193,11 +195,11 @@ SQL;
                     ->setParameter('action', $this->getActionFromRequest($request));
             }
 
-            if (isset($limit['by'])) {
+            if ($limit->by !== null) {
                 if (
-                    ($limit['by'] === By::Identity && $identity === null)
+                    ($limit->by === By::Identity && $identity === null)
                     ||
-                    ($limit['by'] === By::Guest && $identity !== null)
+                    ($limit->by === By::Guest && $identity !== null)
                 ) {
                     continue;
                 }
@@ -205,17 +207,49 @@ SQL;
 
             $points = $limitBuilder
                 ->andWhere('requested_on >= :since')
-                ->setParameter('since', $now - ($limit['duration'] * 1_000))
+                ->setParameter('since', $now - ($limit->duration * 1_000))
                 ->fetchOne();
 
             assert((is_string($points) && ctype_digit($points)) || is_int($points));
 
-            if ($points >= $limit['points']) {
+            if ($points >= $limit->points) {
                 return true;
             }
         }
 
         return false;
+    }
+
+    /**
+     * @return iterable<Limit>
+     *
+     * @throws ValueNotSet
+     */
+    private function getLimits(ServerRequestInterface $request): iterable
+    {
+        $route = $request->getAttribute('route');
+
+        if ($route instanceof Route) {
+            $options = $route->getOptions();
+
+            if ($options->has(self::ROUTE_KEY)) {
+                $routeConfig = $options->get(self::ROUTE_KEY);
+
+                if (is_array($routeConfig)) {
+                    assert(is_iterable($routeConfig['limits']));
+
+                    foreach ($routeConfig['limits'] as $limit) {
+                        if (!$limit instanceof Limit) {
+                            throw new RuntimeException();
+                        }
+
+                        yield $limit;
+                    }
+                }
+            }
+        }
+
+        yield from $this->limits;
     }
 
     /**
@@ -228,6 +262,7 @@ SQL;
 
         $historyUsageBuilder = clone $builder;
         $historyUsageBuilder->select(self::SELECT_HISTORY_USAGE_QUERY);
+        $historyUsageBuilder->setParameter('history_start', $this->historyStart);
         $historyUsageBuilder->setParameter('usage_modifier', $this->usageModifier);
 
         $currentUsageBuilder = clone $builder;

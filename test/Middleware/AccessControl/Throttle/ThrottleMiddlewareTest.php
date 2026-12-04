@@ -102,8 +102,12 @@ final class ThrottleMiddlewareTest extends TestCase
 
         $request
             ->method('getAttribute')
-            ->with('identity')
-            ->willReturn(ForeignReference::fromString('bar/b53f8a97-25f4-49c4-9d30-dc70124e8877'));
+            ->willReturnMap(
+                [
+                    ['identity', null, ForeignReference::fromString('bar/b53f8a97-25f4-49c4-9d30-dc70124e8877')],
+                    ['route', null, null],
+                ]
+            );
 
         $request
             ->method('getServerParams')
@@ -206,8 +210,12 @@ final class ThrottleMiddlewareTest extends TestCase
 
         $request
             ->method('getAttribute')
-            ->with('identity')
-            ->willReturn(null);
+            ->willReturnMap(
+                [
+                    ['identity', null, null],
+                    ['route', null, null],
+                ]
+            );
 
         $request
             ->method('getServerParams')
@@ -319,8 +327,12 @@ final class ThrottleMiddlewareTest extends TestCase
 
         $request
             ->method('getAttribute')
-            ->with('identity')
-            ->willReturn(null);
+            ->willReturnMap(
+                [
+                    ['identity', null, null],
+                    ['route', null, null],
+                ]
+            );
 
         $request
             ->method('getServerParams')
@@ -408,8 +420,12 @@ final class ThrottleMiddlewareTest extends TestCase
 
         $request
             ->method('getAttribute')
-            ->with('identity')
-            ->willReturn(null);
+            ->willReturnMap(
+                [
+                    ['identity', null, null],
+                    ['route', null, null],
+                ]
+            );
 
         $request
             ->method('getServerParams')
@@ -523,8 +539,12 @@ final class ThrottleMiddlewareTest extends TestCase
 
         $request
             ->method('getAttribute')
-            ->with('identity')
-            ->willReturn(ForeignReference::fromString('bar/b53f8a97-25f4-49c4-9d30-dc70124e8877'));
+            ->willReturnMap(
+                [
+                    ['identity', null, ForeignReference::fromString('bar/b53f8a97-25f4-49c4-9d30-dc70124e8877')],
+                    ['route', null, null],
+                ]
+            );
 
         $request
             ->method('getServerParams')
