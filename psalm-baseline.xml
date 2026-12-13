@@ -3,6 +3,7 @@
   <file src="src/Config/ConfigProvider.php">
     <DeprecatedClass>
       <code><![CDATA[ThrottleMiddleware::class]]></code>
+      <code><![CDATA[ThrottleMiddleware::class]]></code>
       <code><![CDATA[ThrottleMiddlewareFactory::class]]></code>
     </DeprecatedClass>
   </file>
