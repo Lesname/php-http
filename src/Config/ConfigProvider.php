@@ -120,7 +120,11 @@ final class ConfigProvider
                     new HandlerSettings(HandlerSettings::PRIO_AUTHENTICATION, AuthenticationMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_ROUTER, RouterMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_NO_ROUTE, NoRouteMiddleware::class),
+
                     new HandlerSettings(HandlerSettings::PRIO_THROTTLE, ThrottleStrategyMiddleware::class),
+                    // @phpstan-ignore-next-line
+                    new HandlerSettings(HandlerSettings::PRIO_THROTTLE, ThrottleMiddleware::class),
+
                     new HandlerSettings(HandlerSettings::PRIO_INPUT_DECODE, JsonMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_LOCALE, LocaleMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_VALIDATION, ValidationMiddleware::class),
