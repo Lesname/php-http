@@ -90,12 +90,12 @@ final class AdaptiveThrottleStrategy implements ThrottleStrategy
         $now = $this->clock->now();
 
         $activeUsageBuilder->andWhere('requested_on >= :since');
-        $activeUsageBuilder->setParameter('since', ($now->getTimestamp() - $restriction->duration->seconds) * 1000);
+        $activeUsageBuilder->setParameter('since', ($now->getTimestamp() - $restriction->duration) * 1000);
 
         $sqlHistoryWindows = array_map(
             static function (HistoryWindow $historyWindow) use ($historyUsageBuilder, $now): string {
-                $startHistory = $now->getTimestamp() - $historyWindow->duration->seconds;
-                $tillHistory = $startHistory - $historyWindow->duration->seconds;
+                $startHistory = $now->getTimestamp() - $historyWindow->duration;
+                $tillHistory = $startHistory - $historyWindow->duration;
 
                 $startLabel = $historyUsageBuilder->createNamedParameter($startHistory * 1000);
                 $tillLabel = $historyUsageBuilder->createNamedParameter($tillHistory * 1000);

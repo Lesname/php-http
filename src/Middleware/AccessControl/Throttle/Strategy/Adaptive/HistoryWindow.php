@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace LesHttp\Middleware\AccessControl\Throttle\Strategy\Adaptive;
 
-use Time\Duration;
-
 final class HistoryWindow
 {
+    /**
+     * @param int<1, max> $lookback
+     * @param int<1, max> $duration
+     */
     public function __construct(
-        public readonly Duration $lookback,
-        public readonly Duration $duration,
+        public readonly int $lookback,
+        public readonly int $duration,
     ) {}
 }

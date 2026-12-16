@@ -75,16 +75,16 @@ class AdaptiveThrottleStrategyTest extends TestCase
             [
                 new Restriction(
                     100,
-                    Duration::fromSeconds(60),
+                    60,
                     5,
                     [
                         new HistoryWindow(
-                            Duration::fromSeconds(120),
-                            Duration::fromSeconds(60),
+                            120,
+                            60,
                         ),
                         new HistoryWindow(
-                            Duration::fromSeconds(360),
-                            Duration::fromSeconds(60),
+                            360,
+                            60,
                         ),
                     ],
                 ),
@@ -148,16 +148,16 @@ class AdaptiveThrottleStrategyTest extends TestCase
             [
                 new Restriction(
                     100,
-                    Duration::fromSeconds(60),
+                    60,
                     5,
                     [
                         new HistoryWindow(
-                            Duration::fromSeconds(120),
-                            Duration::fromSeconds(60),
+                            120,
+                            60,
                         ),
                         new HistoryWindow(
-                            Duration::fromSeconds(360),
-                            Duration::fromSeconds(60),
+                            360,
+                            60,
                         ),
                     ],
                 ),
@@ -183,16 +183,16 @@ class AdaptiveThrottleStrategyTest extends TestCase
                 [
                     new Restriction(
                         100,
-                        Duration::fromSeconds(60),
+                        60,
                         5,
                         [
                             new HistoryWindow(
-                                Duration::fromSeconds(120),
-                                Duration::fromSeconds(60),
+                                120,
+                                60,
                             ),
                             new HistoryWindow(
-                                Duration::fromSeconds(360),
-                                Duration::fromSeconds(60),
+                                360,
+                                60,
                             ),
                         ],
                     ),

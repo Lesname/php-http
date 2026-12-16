@@ -150,6 +150,7 @@ final class ValidationMiddlewareTest extends TestCase
 
         $responseFactory = $this->createMock(ResponseFactoryInterface::class);
         $responseFactory
+            ->expects(self::once())
             ->method('createResponse')
             ->with(422)
             ->willReturn($response);
@@ -334,10 +335,12 @@ final class ValidationMiddlewareTest extends TestCase
 
         $options = $this->createMock(RouteData::class);
         $options
+            ->expects(self::once())
             ->method('has')
             ->with('validator')
             ->willReturn(true);
         $options
+            ->expects(self::once())
             ->method('get')
             ->with('validator')
             ->willReturn('fizbiz');
@@ -348,6 +351,7 @@ final class ValidationMiddlewareTest extends TestCase
             ->willReturn($options);
 
         $request
+            ->expects(self::once())
             ->method('getAttribute')
             ->with('route')
             ->willReturn($route);
