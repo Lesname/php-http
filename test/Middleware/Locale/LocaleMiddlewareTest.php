@@ -18,6 +18,7 @@ class LocaleMiddlewareTest extends TestCase
     {
         $request = $this->createMock(ServerRequestInterface::class);
         $request
+            ->expects(self::once())
             ->method('getHeaderLine')
             ->with('Accept-Language')
             ->willReturn('en;q=0.5,en-GB;q=0.7,en-US;q=1,nl');
@@ -42,6 +43,7 @@ class LocaleMiddlewareTest extends TestCase
     {
         $request = $this->createMock(ServerRequestInterface::class);
         $request
+            ->expects(self::once())
             ->method('getHeaderLine')
             ->with('Accept-Language')
             ->willReturn('en;q=0.5,en-GB;q=0.7,q=1,nl');
@@ -66,6 +68,7 @@ class LocaleMiddlewareTest extends TestCase
     {
         $request = $this->createMock(ServerRequestInterface::class);
         $request
+            ->expects(self::once())
             ->method('getHeaderLine')
             ->with('Accept-Language')
             ->willReturn('nl');

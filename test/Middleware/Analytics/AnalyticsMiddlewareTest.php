@@ -250,6 +250,7 @@ final class AnalyticsMiddlewareTest extends TestCase
             ->willReturn(422);
 
         $response
+            ->expects(self::once())
             ->method('getHeaderLine')
             ->with('content-type')
             ->willReturn('application/json');
@@ -356,6 +357,7 @@ final class AnalyticsMiddlewareTest extends TestCase
             ->willReturn(422);
 
         $response
+            ->expects(self::once())
             ->method('getHeaderLine')
             ->with('content-type')
             ->willReturn('text/plain');

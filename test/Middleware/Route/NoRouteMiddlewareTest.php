@@ -24,6 +24,7 @@ class NoRouteMiddlewareTest extends TestCase
 
         $request = $this->createMock(ServerRequestInterface::class);
         $request
+            ->expects(self::once())
             ->method('getAttribute')
             ->with('route')
             ->willReturn($route);
@@ -52,6 +53,7 @@ class NoRouteMiddlewareTest extends TestCase
     {
         $request = $this->createMock(ServerRequestInterface::class);
         $request
+            ->expects(self::once())
             ->method('getAttribute')
             ->with('route')
             ->willReturn(null);

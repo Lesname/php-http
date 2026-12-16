@@ -28,6 +28,7 @@ final class AuthorizationMiddlewareTest extends TestCase
 
         $options = $this->createMock(RouteData::class);
         $options
+            ->expects(self::once())
             ->method('get')
             ->with('authorizations')
             ->willReturn([$constraint::class]);
@@ -38,6 +39,7 @@ final class AuthorizationMiddlewareTest extends TestCase
             ->willReturn($options);
 
         $request
+            ->expects(self::once())
             ->method('getAttribute')
             ->with('route')
             ->willReturn($route);
@@ -53,6 +55,7 @@ final class AuthorizationMiddlewareTest extends TestCase
 
         $container = $this->createMock(ContainerInterface::class);
         $container
+            ->expects(self::once())
             ->method('get')
             ->with($constraint::class)
             ->willReturn($constraint);
@@ -72,6 +75,7 @@ final class AuthorizationMiddlewareTest extends TestCase
 
         $options = $this->createMock(RouteData::class);
         $options
+            ->expects(self::once())
             ->method('get')
             ->with('authorizations')
             ->willReturn(
@@ -96,6 +100,7 @@ final class AuthorizationMiddlewareTest extends TestCase
             ->willReturn($options);
 
         $request
+            ->expects(self::once())
             ->method('getAttribute')
             ->with('route')
             ->willReturn($route);
@@ -156,6 +161,7 @@ final class AuthorizationMiddlewareTest extends TestCase
 
         $container = $this->createMock(ContainerInterface::class);
         $container
+            ->expects(self::once())
             ->method('get')
             ->with($constraint::class)
             ->willReturn($constraint);
@@ -169,6 +175,7 @@ final class AuthorizationMiddlewareTest extends TestCase
 
         $options = $this->createMock(RouteData::class);
         $options
+            ->expects(self::once())
             ->method('get')
             ->with('authorizations')
             ->willReturn([$constraint::class]);
@@ -179,6 +186,7 @@ final class AuthorizationMiddlewareTest extends TestCase
             ->willReturn($options);
 
         $request
+            ->expects(self::once())
             ->method('getAttribute')
             ->with('route')
             ->willReturn($route);
@@ -230,6 +238,7 @@ final class AuthorizationMiddlewareTest extends TestCase
 
         $options = $this->createMock(RouteData::class);
         $options
+            ->expects(self::once())
             ->method('get')
             ->with('authorizations')
             ->willReturn(
@@ -254,6 +263,7 @@ final class AuthorizationMiddlewareTest extends TestCase
             ->willReturn($options);
 
         $request
+            ->expects(self::once())
             ->method('getAttribute')
             ->with('route')
             ->willReturn($route);

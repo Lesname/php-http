@@ -48,6 +48,7 @@ class DispatchMiddlewareTest extends TestCase
             );
 
         $options
+            ->expects(self::once())
             ->method('get')
             ->with('middleware')
             ->willReturn($requestHandler::class);
@@ -59,6 +60,7 @@ class DispatchMiddlewareTest extends TestCase
             ->willReturn($options);
 
         $request
+            ->expects(self::once())
             ->method('getAttribute')
             ->with('route')
             ->willReturn($route);
@@ -121,6 +123,7 @@ class DispatchMiddlewareTest extends TestCase
             ->method('has')
             ->willReturnMap([['handler', true]]);
         $options
+            ->expects(self::once())
             ->method('get')
             ->with('handler')
             ->willReturn($routeHandler::class);
@@ -130,6 +133,7 @@ class DispatchMiddlewareTest extends TestCase
             ->willReturn($options);
 
         $request
+            ->expects(self::once())
             ->method('getAttribute')
             ->with('route')
             ->willReturn($route);
