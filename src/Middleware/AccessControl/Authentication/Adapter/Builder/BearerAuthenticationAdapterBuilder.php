@@ -26,7 +26,7 @@ final class BearerAuthenticationAdapterBuilder implements AuthenticationAdapterB
         assert(is_array($codecSettings['config']));
 
         $codec = (new $codecSettings['builder']())
-            ->make($container, $config);
+            ->make($container, $codecSettings['config']);
 
         return new BearerAuthenticationAdapter($codec);
     }
