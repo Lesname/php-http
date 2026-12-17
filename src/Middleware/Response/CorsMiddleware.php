@@ -51,7 +51,7 @@ final class CorsMiddleware implements MiddlewareInterface
             $response = $handler->handle($request);
         }
 
-        if (isset($settings['origins']) && in_array($request->getHeaderLine('origin'), $settings['origins'])) {
+        if (isset($settings['origins']) && in_array($request->getHeaderLine('origin'), $settings['origins'], true)) {
             $response = $response->withHeader('access-control-allow-origin', $request->getHeaderLine('origin'));
         } elseif (isset($settings['origin']) && ($settings['origin'] === '*' || $settings['origin'] === $request->getHeaderLine('origin'))) {
             $response = $response->withHeader('access-control-allow-origin', $settings['origin']);
