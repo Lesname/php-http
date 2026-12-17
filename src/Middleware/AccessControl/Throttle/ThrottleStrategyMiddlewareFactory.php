@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace LesHttp\Middleware\AccessControl\Throttle;
 
+use RuntimeException;
 use Psr\Clock\ClockInterface;
 use Doctrine\DBAL\Connection;
 use Psr\Container\ContainerInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
+use LesHttp\Middleware\AccessControl\Throttle\Strategy\ThrottleStrategy;
 
 final class ThrottleStrategyMiddlewareFactory
 {
@@ -29,13 +31,24 @@ final class ThrottleStrategyMiddlewareFactory
         $config = $container->get('config');
         assert(is_array($config));
 
+        $strategies = [];
+
         if (isset($config[ThrottleStrategyMiddleware::class])) {
             assert(is_array($config[ThrottleStrategyMiddleware::class]));
 
-            $strategies = $config[ThrottleStrategyMiddleware::class]['strategies'] ?? [];
-            assert(is_array($strategies));
-        } else {
-            $strategies = [];
+            if (isset($config[ThrottleStrategyMiddleware::class]['strategies']) && is_array($config[ThrottleStrategyMiddleware::class]['strategies'])) {
+                foreach ($config[ThrottleStrategyMiddleware::class]['strategies'] as $strategy) {
+                    if (is_string($strategy)) {
+                        $strategy = $container->get($strategy);
+                    }
+
+                    if (!$strategy instanceof ThrottleStrategy) {
+                        throw new RuntimeException('Throttle strategy expected got ' . get_debug_type($strategy));
+                    }
+
+                    $strategies[] = $strategy;
+                }
+            }
         }
 
         return new ThrottleStrategyMiddleware(
@@ -43,7 +56,6 @@ final class ThrottleStrategyMiddlewareFactory
             $streamFactory,
             $clock,
             $db,
-            // @phpstan-ignore argument.type
             $strategies,
         );
     }
