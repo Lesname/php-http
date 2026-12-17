@@ -78,7 +78,7 @@ final class LocaleMiddleware implements MiddlewareInterface
             $length = strlen($locale);
 
             if ($length === 5) {
-                if (in_array($locale, $this->allowedLocales)) {
+                if (in_array($locale, $this->allowedLocales, true)) {
                     return $locale;
                 }
             } elseif ($length === 2) {
