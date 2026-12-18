@@ -8,6 +8,7 @@ use LesHttp\Router\Router;
 use LesHttp\Router\RpcRouter;
 use LesHttp\Router\RpcRouterFactory;
 use LesHttp\Handler\MiddlewarePipeline;
+use Psr\Http\Server\MiddlewareInterface;
 use LesHttp\Middleware\Input\IpMiddleware;
 use Psr\Http\Server\RequestHandlerInterface;
 use LesHttp\Middleware\Input\TrimMiddleware;
@@ -53,6 +54,14 @@ use LesHttp\Middleware\AccessControl\Authorization\Constraint\AnyIdentityAuthori
 
 final class ConfigProvider
 {
+    /**
+     * @param class-string<MiddlewareInterface> $useThrottleMiddleware
+     */
+    public function __construct(
+        // @phpstan-ignore classConstant.deprecatedClass
+        private readonly string $useThrottleMiddleware = ThrottleMiddleware::class,
+    ) {}
+
     /**
      * @return array<string, mixed>
      */
@@ -121,9 +130,7 @@ final class ConfigProvider
                     new HandlerSettings(HandlerSettings::PRIO_ROUTER, RouterMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_NO_ROUTE, NoRouteMiddleware::class),
 
-                    new HandlerSettings(HandlerSettings::PRIO_THROTTLE, ThrottleStrategyMiddleware::class),
-                    // @phpstan-ignore-next-line
-                    new HandlerSettings(HandlerSettings::PRIO_THROTTLE, ThrottleMiddleware::class),
+                    new HandlerSettings(HandlerSettings::PRIO_THROTTLE, $this->useThrottleMiddleware),
 
                     new HandlerSettings(HandlerSettings::PRIO_INPUT_DECODE, JsonMiddleware::class),
                     new HandlerSettings(HandlerSettings::PRIO_LOCALE, LocaleMiddleware::class),
