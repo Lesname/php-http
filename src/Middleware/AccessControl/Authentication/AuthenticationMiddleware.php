@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\AccessControl\Authentication;
 
 use Override;
+use NoDiscard;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -23,6 +24,7 @@ final class AuthenticationMiddleware implements MiddlewareInterface
     {}
 
     #[Override]
+    #[NoDiscard]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         foreach ($this->adapters as $adapter) {

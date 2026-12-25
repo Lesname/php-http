@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\Response;
 
 use Override;
+use NoDiscard;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -26,6 +27,7 @@ final class CorsMiddleware implements MiddlewareInterface
     ) {}
 
     #[Override]
+    #[NoDiscard]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $path = $request->getUri()->getPath();

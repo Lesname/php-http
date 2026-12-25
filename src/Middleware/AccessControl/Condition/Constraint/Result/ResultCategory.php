@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace LesHttp\Middleware\AccessControl\Condition\Constraint\Result;
 
+use NoDiscard;
+
 enum ResultCategory
 {
     case Ok;
@@ -13,6 +15,7 @@ enum ResultCategory
     /**
      * @psalm-mutation-free
      */
+    #[NoDiscard]
     public function getHttpCode(): int
     {
         return match ($this) {

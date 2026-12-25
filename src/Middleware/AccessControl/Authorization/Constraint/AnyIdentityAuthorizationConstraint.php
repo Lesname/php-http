@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\AccessControl\Authorization\Constraint;
 
 use Override;
+use NoDiscard;
 use Psr\Http\Message\ServerRequestInterface;
 use LesValueObject\Composite\ForeignReference;
 
@@ -17,6 +18,7 @@ final class AnyIdentityAuthorizationConstraint extends AbstractIdentityAuthoriza
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     protected function isIdentityAllowed(ServerRequestInterface $request, ForeignReference $identity): bool
     {
         return true;

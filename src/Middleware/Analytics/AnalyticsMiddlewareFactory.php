@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesHttp\Middleware\Analytics;
 
+use NoDiscard;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Exception;
 use Psr\Container\ContainerExceptionInterface;
@@ -19,6 +20,7 @@ final class AnalyticsMiddlewareFactory
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */
+    #[NoDiscard]
     public function __invoke(ContainerInterface $container): AnalyticsMiddleware
     {
         $config = $container->get('config');

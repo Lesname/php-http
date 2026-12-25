@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace LesHttp\Middleware\AccessControl\Authentication;
 
+use NoDiscard;
 use Psr\Container\ContainerInterface;
 use LesHttp\Middleware\AccessControl\Authentication\Adapter\AuthenticationAdapter;
 use LesHttp\Middleware\AccessControl\Authentication\Adapter\Builder\AuthenticationAdapterBuilder;
 
 final class AuthenticationMiddlewareFactory
 {
+    #[NoDiscard]
     public function __invoke(ContainerInterface $container): AuthenticationMiddleware
     {
         $config = $container->get('config');
@@ -32,6 +34,7 @@ final class AuthenticationMiddlewareFactory
     /**
      * @param array<mixed> $config
      */
+    #[NoDiscard]
     private function makeAdapter(ContainerInterface $container, array $config): AuthenticationAdapter
     {
         assert(is_string($config['builder']));

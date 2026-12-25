@@ -6,6 +6,7 @@ namespace LesHttp\Middleware\Response;
 
 use Override;
 use Throwable;
+use NoDiscard;
 use JsonException;
 use Psr\Log\LoggerInterface;
 use LesHttp\Response\ErrorResponse;
@@ -31,6 +32,7 @@ final class CatchExceptionMiddleware implements MiddlewareInterface
      * @throws JsonException
      */
     #[Override]
+    #[NoDiscard]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         try {

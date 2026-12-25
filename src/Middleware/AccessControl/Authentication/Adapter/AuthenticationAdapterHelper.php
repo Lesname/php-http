@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesHttp\Middleware\AccessControl\Authentication\Adapter;
 
+use NoDiscard;
 use Psr\Container\ContainerInterface;
 use LesHttp\Middleware\AccessControl\Authentication\Adapter\Builder\AuthenticationAdapterBuilder;
 
@@ -15,6 +16,7 @@ final class AuthenticationAdapterHelper
     /**
      * @param array<mixed> $config
      */
+    #[NoDiscard]
     public static function fromConfig(ContainerInterface $container, array $config): AuthenticationAdapter
     {
         assert(is_string($config['builder']));

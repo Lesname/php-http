@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Handler;
 
 use Override;
+use NoDiscard;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use LesHttp\Handler\Exception\NoHandlers;
@@ -25,6 +26,7 @@ final class MiddlewarePipeline implements RequestHandlerInterface
      * @throws NoHandlers
      */
     #[Override]
+    #[NoDiscard]
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
         if (count($this->handlers) === 0) {

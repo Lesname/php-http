@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesHttp\Middleware\Input;
 
+use NoDiscard;
 use Psr\SimpleCache\CacheInterface;
 use Psr\Container\ContainerInterface;
 use Psr\Http\Message\StreamFactoryInterface;
@@ -13,6 +14,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 final class ValidationMiddlewareFactory
 {
+    #[NoDiscard]
     public function __invoke(ContainerInterface $container): ValidationMiddleware
     {
         $routeInputDocumentor = $container->get(RouteInputDocumentor::class);

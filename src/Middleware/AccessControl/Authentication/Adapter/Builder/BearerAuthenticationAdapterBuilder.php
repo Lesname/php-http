@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\AccessControl\Authentication\Adapter\Builder;
 
 use Override;
+use NoDiscard;
 use Psr\Container\ContainerInterface;
 use LesToken\Codec\Builder\TokenCodecBuilder;
 use LesHttp\Middleware\AccessControl\Authentication\Adapter\AuthenticationAdapter;
@@ -16,6 +17,7 @@ final class BearerAuthenticationAdapterBuilder implements AuthenticationAdapterB
      * @param array<mixed> $config
      */
     #[Override]
+    #[NoDiscard]
     public function build(ContainerInterface $container, array $config): AuthenticationAdapter
     {
         assert(is_array($config['codec']));

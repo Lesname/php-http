@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesHttp\Middleware\Locale;
 
+use NoDiscard;
 use Psr\Container\ContainerInterface;
 use Psr\Container\NotFoundExceptionInterface;
 use Psr\Container\ContainerExceptionInterface;
@@ -16,6 +17,7 @@ final class LocaleMiddlewareFactory
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */
+    #[NoDiscard]
     public function __invoke(ContainerInterface $container): LocaleMiddleware
     {
         $config = $container->get('config');

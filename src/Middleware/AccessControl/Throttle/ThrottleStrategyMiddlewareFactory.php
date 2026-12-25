@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesHttp\Middleware\AccessControl\Throttle;
 
+use NoDiscard;
 use RuntimeException;
 use Psr\Clock\ClockInterface;
 use Doctrine\DBAL\Connection;
@@ -14,6 +15,7 @@ use LesHttp\Middleware\AccessControl\Throttle\Strategy\ThrottleStrategy;
 
 final class ThrottleStrategyMiddlewareFactory
 {
+    #[NoDiscard]
     public function __invoke(ContainerInterface $container): ThrottleStrategyMiddleware
     {
         $responseFactory = $container->get(ResponseFactoryInterface::class);

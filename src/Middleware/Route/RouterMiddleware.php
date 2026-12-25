@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\Route;
 
 use Override;
+use NoDiscard;
 use LesHttp\Router\Router;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -20,6 +21,7 @@ final class RouterMiddleware implements MiddlewareInterface
     {}
 
     #[Override]
+    #[NoDiscard]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $route = $this->router->match($request);

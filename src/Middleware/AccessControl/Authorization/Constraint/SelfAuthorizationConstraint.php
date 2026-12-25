@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\AccessControl\Authorization\Constraint;
 
 use Override;
+use NoDiscard;
 use Psr\Http\Message\ServerRequestInterface;
 use LesValueObject\Composite\ForeignReference;
 
@@ -17,6 +18,7 @@ final class SelfAuthorizationConstraint implements AuthorizationConstraint
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     public function isAllowed(ServerRequestInterface $request): bool
     {
         $identityReference = $request->getAttribute('identity.reference');

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\Input\Decode;
 
 use Override;
+use NoDiscard;
 use JsonException;
 use LesHttp\Response\ErrorResponse;
 use Psr\Http\Message\ResponseInterface;
@@ -27,6 +28,7 @@ final class JsonMiddleware implements MiddlewareInterface
     ) {}
 
     #[Override]
+    #[NoDiscard]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         if ($this->isInputJson($request)) {
@@ -76,6 +78,7 @@ final class JsonMiddleware implements MiddlewareInterface
         return $handler->handle($request);
     }
 
+    #[NoDiscard]
     private function isInputJson(ServerRequestInterface $request): bool
     {
         return !in_array(strtoupper($request->getMethod()), self::IGNORE_METHODS, true)

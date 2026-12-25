@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Router;
 
 use Override;
+use NoDiscard;
 use LesHttp\Router\Route\Route;
 use LesHttp\Router\Route\ArrayRoute;
 use Psr\Http\Message\RequestInterface;
@@ -31,6 +32,7 @@ final class RpcRouter implements Router
      * @psalm-impure
      */
     #[Override]
+    #[NoDiscard]
     public function match(RequestInterface $request): ?Route
     {
         $method = strtolower($request->getMethod());

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\AccessControl\Throttle;
 
 use Override;
+use NoDiscard;
 use JsonException;
 use Doctrine\DBAL\Connection;
 use Psr\Clock\ClockInterface;
@@ -35,6 +36,7 @@ final class ThrottleStrategyMiddleware implements MiddlewareInterface
      * @throws JsonException
      */
     #[Override]
+    #[NoDiscard]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         foreach ($this->strategies as $strategy) {
@@ -53,6 +55,7 @@ final class ThrottleStrategyMiddleware implements MiddlewareInterface
     /**
      * @throws JsonException
      */
+    #[NoDiscard]
     private function createThrottledResponse(): ResponseInterface
     {
         $stream = $this->streamFactory->createStream(
@@ -92,6 +95,7 @@ final class ThrottleStrategyMiddleware implements MiddlewareInterface
             ->executeStatement();
     }
 
+    #[NoDiscard]
     private function getIdentityFromRequest(ServerRequestInterface $request): ?string
     {
         $identity = $request->getAttribute('identity.reference');
@@ -103,6 +107,7 @@ final class ThrottleStrategyMiddleware implements MiddlewareInterface
             : null;
     }
 
+    #[NoDiscard]
     private function getIpFromRequest(ServerRequestInterface $request): ?string
     {
         $ip = $request->getAttribute('ip');

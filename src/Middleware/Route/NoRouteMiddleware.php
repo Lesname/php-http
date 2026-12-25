@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\Route;
 
 use Override;
+use NoDiscard;
 use JsonException;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -28,6 +29,7 @@ final class NoRouteMiddleware implements MiddlewareInterface
      * @throws JsonException
      */
     #[Override]
+    #[NoDiscard]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         if ($request->getAttribute('route') === null) {

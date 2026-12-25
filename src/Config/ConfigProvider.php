@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesHttp\Config;
 
+use NoDiscard;
 use LesHttp\Router\Router;
 use LesHttp\Router\RpcRouter;
 use LesHttp\Router\RpcRouterFactory;
@@ -65,6 +66,7 @@ final class ConfigProvider
     /**
      * @return array<string, mixed>
      */
+    #[NoDiscard]
     public function __invoke(): array
     {
         return [

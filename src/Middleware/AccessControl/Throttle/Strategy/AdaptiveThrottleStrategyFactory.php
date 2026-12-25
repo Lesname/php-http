@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace LesHttp\Middleware\AccessControl\Throttle\Strategy;
 
+use NoDiscard;
 use Psr\Clock\ClockInterface;
 use Doctrine\DBAL\Connection;
 use Psr\Container\ContainerInterface;
 
 final class AdaptiveThrottleStrategyFactory
 {
+    #[NoDiscard]
     public function __invoke(ContainerInterface $container): AdaptiveThrottleStrategy
     {
         $clock = $container->get(ClockInterface::class);

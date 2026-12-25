@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\AccessControl\Throttle\Strategy;
 
 use Override;
+use NoDiscard;
 use RuntimeException;
 use Doctrine\DBAL\Connection;
 use Psr\Clock\ClockInterface;
@@ -29,6 +30,7 @@ final class AdaptiveThrottleStrategy implements ThrottleStrategy
     ) {}
 
     #[Override]
+    #[NoDiscard]
     public function isThrottled(ServerRequestInterface $request): bool
     {
         $route = $request->getAttribute('route');
@@ -65,6 +67,7 @@ final class AdaptiveThrottleStrategy implements ThrottleStrategy
         return false;
     }
 
+    #[NoDiscard]
     private function isRestricted(ServerRequestInterface $request, Restriction $restriction, bool $pathRestricted): bool
     {
         $activeUsageBuilder = $this->db->createQueryBuilder();
@@ -116,6 +119,7 @@ final class AdaptiveThrottleStrategy implements ThrottleStrategy
         return $historyUsage <= $activeUsage;
     }
 
+    #[NoDiscard]
     private function fetchResult(QueryBuilder $builder): int
     {
         $result = $builder->fetchOne();

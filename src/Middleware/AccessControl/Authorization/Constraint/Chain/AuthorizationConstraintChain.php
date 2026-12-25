@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\AccessControl\Authorization\Constraint\Chain;
 
 use Override;
+use NoDiscard;
 use Psr\Http\Message\ServerRequestInterface;
 use LesHttp\Middleware\AccessControl\Authorization\Constraint\AuthorizationConstraint;
 
@@ -21,6 +22,7 @@ final class AuthorizationConstraintChain implements AuthorizationConstraint
     /**
      * @param non-empty-list<AuthorizationConstraint> $constraints
      */
+    #[NoDiscard]
     public static function and(array $constraints): self
     {
         return new self(ChainOperator::And, $constraints);
@@ -29,12 +31,14 @@ final class AuthorizationConstraintChain implements AuthorizationConstraint
     /**
      * @param non-empty-list<AuthorizationConstraint> $constraints
      */
+    #[NoDiscard]
     public static function or(array $constraints): self
     {
         return new self(ChainOperator::Or, $constraints);
     }
 
     #[Override]
+    #[NoDiscard]
     public function isAllowed(ServerRequestInterface $request): bool
     {
         $callback = static fn (AuthorizationConstraint $constraint): bool => $constraint->isAllowed($request);

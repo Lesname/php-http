@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\Route;
 
 use Override;
+use NoDiscard;
 use JsonException;
 use RuntimeException;
 use LesHttp\Router\Route\Route;
@@ -42,6 +43,7 @@ final class DispatchMiddleware implements MiddlewareInterface
      * @throws ValueNotSet
      */
     #[Override]
+    #[NoDiscard]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $route = $request->getAttribute('route');
@@ -65,6 +67,7 @@ final class DispatchMiddleware implements MiddlewareInterface
      * @throws NotFoundExceptionInterface
      * @throws ValueNotSet
      */
+    #[NoDiscard]
     private function getHandler(ServerRequestInterface $request, Route $route): RequestHandlerInterface|RouteHandler
     {
         $options = $route->getOptions();
@@ -93,6 +96,7 @@ final class DispatchMiddleware implements MiddlewareInterface
     /**
      * @throws JsonException
      */
+    #[NoDiscard]
     private function handle(ServerRequestInterface $request, Route $route, RouteHandler $handler): ResponseInterface
     {
         $handleResponse = $handler->handle($request, $route);
