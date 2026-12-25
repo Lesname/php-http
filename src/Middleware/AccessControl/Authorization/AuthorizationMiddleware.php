@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\AccessControl\Authorization;
 
 use Override;
+use NoDiscard;
 use JsonException;
 use RuntimeException;
 use LesHttp\Router\Route\Route;
@@ -43,6 +44,7 @@ final class AuthorizationMiddleware implements MiddlewareInterface
      * @throws ValueNotSet
      */
     #[Override]
+    #[NoDiscard]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $route = $request->getAttribute('route');
@@ -88,6 +90,7 @@ final class AuthorizationMiddleware implements MiddlewareInterface
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */
+    #[NoDiscard]
     private function isAnyAllowed(ServerRequestInterface $request, array $constraints): bool
     {
         return array_any($constraints, fn($constraint) => $this->isConstraintAllowed($request, $constraint));
@@ -98,6 +101,7 @@ final class AuthorizationMiddleware implements MiddlewareInterface
      * @throws NotFoundExceptionInterface
      * @throws UnhandledConstraint
      */
+    #[NoDiscard]
     private function isConstraintAllowed(ServerRequestInterface $request, mixed $constraint): bool
     {
         if (is_string($constraint)) {

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\AccessControl\Condition\Constraint\Result;
 
 use Override;
+use NoDiscard;
 
 /**
  * @psalm-immutable
@@ -33,6 +34,7 @@ final class UnsatisfiedConditionConstraintResult implements ConditionConstraintR
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function conflict(string $code, array $context = []): UnsatisfiedConditionConstraintResult
     {
         return new self($code, $context, ResultCategory::Conflict);
@@ -43,6 +45,7 @@ final class UnsatisfiedConditionConstraintResult implements ConditionConstraintR
      *
      * @psalm-pure
      */
+    #[NoDiscard]
     public static function constraint(string $code, array $context = []): UnsatisfiedConditionConstraintResult
     {
         return new self($code, $context, ResultCategory::Constraint);
@@ -52,6 +55,7 @@ final class UnsatisfiedConditionConstraintResult implements ConditionConstraintR
      * @psalm-pure
      */
     #[Override]
+    #[NoDiscard]
     public function isSatisfied(): bool
     {
         return false;
@@ -61,6 +65,7 @@ final class UnsatisfiedConditionConstraintResult implements ConditionConstraintR
      * @psalm-capabilities read-props
      */
     #[Override]
+    #[NoDiscard]
     public function getCategory(): ResultCategory
     {
         return $this->errorType;
@@ -70,6 +75,7 @@ final class UnsatisfiedConditionConstraintResult implements ConditionConstraintR
      * @return array<string, mixed>
      */
     #[Override]
+    #[NoDiscard]
     public function jsonSerialize(): array
     {
         return [

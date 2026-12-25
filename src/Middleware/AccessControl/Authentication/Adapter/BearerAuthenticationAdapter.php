@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\AccessControl\Authentication\Adapter;
 
 use Override;
+use NoDiscard;
 use LesToken\Codec\TokenCodec;
 use LesValueObject\Composite\DynamicCompositeValueObject;
 use LesValueObject\Composite\Exception\CannotParseReference;
@@ -34,6 +35,7 @@ REGEXP;
      * @throws NotFormat
      */
     #[Override]
+    #[NoDiscard]
     public function resolve(ServerRequestInterface $request): ?Identity
     {
         $header = $request->getHeaderLine('authorization');

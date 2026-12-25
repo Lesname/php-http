@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace LesHttp\Middleware\AccessControl\Condition;
 
-use Closure;
 use Override;
+use NoDiscard;
 use JsonException;
 use RuntimeException;
 use LesHttp\Router\Route\Route;
@@ -42,6 +42,7 @@ final class ConditionMiddleware implements MiddlewareInterface
      * @throws ValueNotSet
      */
     #[Override]
+    #[NoDiscard]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $route = $request->getAttribute('route');
@@ -84,6 +85,7 @@ final class ConditionMiddleware implements MiddlewareInterface
      * @throws ValueNotSet
      * @throws ContainerExceptionInterface
      */
+    #[NoDiscard]
     private function getConditions(Route $route): iterable
     {
         $options = $route->getOptions();
@@ -108,6 +110,7 @@ final class ConditionMiddleware implements MiddlewareInterface
         }
     }
 
+    #[NoDiscard]
     private function translate(ConditionConstraintResult $result, string $locale): mixed
     {
         if ($result instanceof UnsatisfiedConditionConstraintResult) {
@@ -131,6 +134,7 @@ final class ConditionMiddleware implements MiddlewareInterface
         return $result;
     }
 
+    #[NoDiscard]
     private function getUseLocale(ServerRequestInterface $request): string
     {
         $useLocale = $request->getAttribute('useLocale');

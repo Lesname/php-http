@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace LesHttp\Handler;
 
+use NoDiscard;
 use SplPriorityQueue;
-use RuntimeException;
 use Psr\Container\ContainerInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Container\NotFoundExceptionInterface;
@@ -15,6 +15,7 @@ use LesHttp\Handler\Exception\HandlerSettingsExpected;
 
 final class MiddlewarePipelineFactory
 {
+    #[NoDiscard]
     public function __invoke(ContainerInterface $container): MiddlewarePipeline
     {
         $config = $container->get('config');
@@ -45,6 +46,7 @@ final class MiddlewarePipelineFactory
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface
      */
+    #[NoDiscard]
     private function getHandlers(ContainerInterface $container, array $handlersSettings): array
     {
         $handlers = new SplPriorityQueue();

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\Input;
 
 use Override;
+use NoDiscard;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -25,6 +26,7 @@ final class IpMiddleware implements MiddlewareInterface
      * @throws NoIpDetected
      */
     #[Override]
+    #[NoDiscard]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $serverParameters = $request->getServerParams();

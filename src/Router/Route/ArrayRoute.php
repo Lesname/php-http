@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Router\Route;
 
 use Override;
+use NoDiscard;
 use LesHttp\Router\Route\Data\RouteData;
 use LesHttp\Router\Route\Data\ArrayRouteData;
 use LesHttp\Router\Route\Exception\OptionNotSet;
@@ -36,6 +37,7 @@ final class ArrayRoute implements Route
      * @return non-empty-string
      */
     #[Override]
+    #[NoDiscard]
     public function getMethod(): string
     {
         return $this->method;
@@ -45,18 +47,21 @@ final class ArrayRoute implements Route
      * @return non-empty-string
      */
     #[Override]
+    #[NoDiscard]
     public function getPath(): string
     {
         return $this->path;
     }
 
     #[Override]
+    #[NoDiscard]
     public function getOptions(): RouteData
     {
         return $this->options;
     }
 
     #[Override]
+    #[NoDiscard]
     public function getOption(string $key): mixed
     {
         try {
@@ -67,6 +72,7 @@ final class ArrayRoute implements Route
     }
 
     #[Override]
+    #[NoDiscard]
     public function hasOption(string $key): bool
     {
         return $this->getOptions()->has($key);
@@ -76,6 +82,7 @@ final class ArrayRoute implements Route
      * @return array<mixed>
      */
     #[Override]
+    #[NoDiscard]
     public function toArray(): array
     {
         return $this->getOptions()->toArray();

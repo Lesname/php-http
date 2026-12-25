@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace LesHttp\Middleware\Input\Decode;
 
+use NoDiscard;
 use Psr\Container\ContainerInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
 
 final class JsonMiddlewareFactory
 {
+    #[NoDiscard]
     public function __invoke(ContainerInterface $container): JsonMiddleware
     {
         $responseFactory = $container->get(ResponseFactoryInterface::class);

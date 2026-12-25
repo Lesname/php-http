@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Router\Route\Data;
 
 use Override;
+use NoDiscard;
 use LesHttp\Router\Route\Data\Exception\ValueNotSet;
 
 /**
@@ -20,6 +21,7 @@ final class MergedRouteData extends AbstractRouteData
     ) {}
 
     #[Override]
+    #[NoDiscard]
     public function get(string $id): mixed
     {
         foreach ($this->collection as $item) {
@@ -32,12 +34,14 @@ final class MergedRouteData extends AbstractRouteData
     }
 
     #[Override]
+    #[NoDiscard]
     public function has(string $id): bool
     {
         return array_any($this->collection, fn($item) => $item->has($id));
     }
 
     #[Override]
+    #[NoDiscard]
     public function try(string $id, mixed $default = null): mixed
     {
         foreach ($this->collection as $item) {
@@ -50,6 +54,7 @@ final class MergedRouteData extends AbstractRouteData
     }
 
     #[Override]
+    #[NoDiscard]
     public function toArray(): array
     {
         $array = [];

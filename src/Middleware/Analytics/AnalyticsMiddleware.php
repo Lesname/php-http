@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\Analytics;
 
 use Override;
+use NoDiscard;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
 use JsonException;
@@ -17,6 +18,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Throwable;
+use LesValueObject\Number\Exception\NotMultipleOf;
 
 final class AnalyticsMiddleware implements MiddlewareInterface
 {
@@ -37,6 +39,7 @@ final class AnalyticsMiddleware implements MiddlewareInterface
      * @throws MaxOutBounds
      */
     #[Override]
+    #[NoDiscard]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         if (in_array(strtolower($request->getMethod()), ['options', 'head'], true)) {
@@ -57,10 +60,11 @@ final class AnalyticsMiddleware implements MiddlewareInterface
     }
 
     /**
-     * @throws MaxOutBounds
-     * @throws MinOutBounds
      * @throws Exception
      * @throws JsonException
+     * @throws MaxOutBounds
+     * @throws MinOutBounds
+     * @throws NotMultipleOf
      */
     private function log(ResponseInterface | Throwable $result, ServerRequestInterface $request): void
     {
@@ -113,6 +117,7 @@ final class AnalyticsMiddleware implements MiddlewareInterface
             ->executeStatement();
     }
 
+    #[NoDiscard]
     private function getAction(ServerRequestInterface $request): string
     {
         $path = $request->getUri()->getPath();
@@ -125,6 +130,7 @@ final class AnalyticsMiddleware implements MiddlewareInterface
         return substr($action, 0, 60);
     }
 
+    #[NoDiscard]
     private function getIpFromRequest(ServerRequestInterface $request): ?string
     {
         if ($this->ipField !== 'REMOTE_ADDR') {
@@ -137,6 +143,7 @@ final class AnalyticsMiddleware implements MiddlewareInterface
         return $ip;
     }
 
+    #[NoDiscard]
     private function getUserAgentFromRequest(ServerRequestInterface $request): ?string
     {
         $userAgent = $request->getHeaderLine('user-agent');
@@ -144,6 +151,7 @@ final class AnalyticsMiddleware implements MiddlewareInterface
         return mb_substr(trim($userAgent), 0, 255) ?: null;
     }
 
+    #[NoDiscard]
     private function getIdentityFromRequest(ServerRequestInterface $request): ?string
     {
         $identity = $request->getAttribute('identity');
@@ -154,6 +162,7 @@ final class AnalyticsMiddleware implements MiddlewareInterface
             : null;
     }
 
+    #[NoDiscard]
     private function getStartTimeFromRequest(ServerRequestInterface $request): int
     {
         $startTime = $request->getServerParams()['REQUEST_TIME_FLOAT'];

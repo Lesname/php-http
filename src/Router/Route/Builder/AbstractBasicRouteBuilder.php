@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Router\Route\Builder;
 
 use Override;
+use NoDiscard;
 use LesHttp\Router\Route\Route;
 use LesHttp\Router\Route\ArrayRoute;
 use LesHttp\Router\Route\Data\RouteData;
@@ -28,6 +29,7 @@ abstract class AbstractBasicRouteBuilder implements RouteBuilder
     /**
      * @param non-empty-string $method
      */
+    #[NoDiscard]
     public function withMethod(string $method): self
     {
         return clone ($this, ['method' => $method]);
@@ -36,6 +38,7 @@ abstract class AbstractBasicRouteBuilder implements RouteBuilder
     /**
      * @param non-empty-string $path
      */
+    #[NoDiscard]
     public function withPath(string $path): self
     {
         return clone ($this, ['path' => $path]);
@@ -44,6 +47,7 @@ abstract class AbstractBasicRouteBuilder implements RouteBuilder
     /**
      * @param non-empty-string $key
      */
+    #[NoDiscard]
     public function withAddedOption(string $key, mixed $value): self
     {
         $options = $this->options;
@@ -57,6 +61,7 @@ abstract class AbstractBasicRouteBuilder implements RouteBuilder
      * @throws PathMissing
      */
     #[Override]
+    #[NoDiscard]
     public function build(): Route
     {
         if ($this->method === null) {
@@ -70,6 +75,7 @@ abstract class AbstractBasicRouteBuilder implements RouteBuilder
         return new ArrayRoute($this->method, $this->path, $this->buildOptions());
     }
 
+    #[NoDiscard]
     protected function buildOptions(): RouteData
     {
         return new ArrayRouteData($this->options);

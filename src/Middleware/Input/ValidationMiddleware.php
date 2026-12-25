@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\Input;
 
 use Override;
+use NoDiscard;
 use JsonException;
 use NumberFormatter;
 use RuntimeException;
@@ -24,7 +25,6 @@ use Psr\Container\NotFoundExceptionInterface;
 use Psr\SimpleCache\InvalidArgumentException;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Http\Message\ResponseFactoryInterface;
-use LesHttp\Router\Route\Exception\OptionNotSet;
 use LesDocumentor\Route\Input\RouteInputDocumentor;
 use LesHttp\Router\Route\Data\Exception\ValueNotSet;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -51,9 +51,10 @@ final class ValidationMiddleware implements MiddlewareInterface
      * @throws JsonException
      * @throws NoRouteSet
      * @throws NotFoundExceptionInterface
-     * @throws OptionNotSet
+     * @throws ValueNotSet
      */
     #[Override]
+    #[NoDiscard]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         $validator = $this->getValidatorFromRequest($request);
@@ -83,6 +84,7 @@ final class ValidationMiddleware implements MiddlewareInterface
         return $handler->handle($request);
     }
 
+    #[NoDiscard]
     private function getPreferredLanguage(ServerRequestInterface $request): string
     {
         $useLocale = $request->getAttribute('useLocale');
@@ -92,6 +94,7 @@ final class ValidationMiddleware implements MiddlewareInterface
             : $this->translator->getLocale();
     }
 
+    #[NoDiscard]
     private function toData(ValidateResult\ValidateResult $result, string $locale): mixed
     {
         if (
@@ -153,6 +156,7 @@ final class ValidationMiddleware implements MiddlewareInterface
      * @throws NotFoundExceptionInterface
      * @throws ValueNotSet
      */
+    #[NoDiscard]
     private function getValidatorFromRequest(ServerRequestInterface $request): Validator
     {
         $cacheKey = "validator:{$request->getMethod()}:{$request->getUri()->getPath()}";
@@ -180,6 +184,7 @@ final class ValidationMiddleware implements MiddlewareInterface
      * @throws NotFoundExceptionInterface
      * @throws ValueNotSet
      */
+    #[NoDiscard]
     private function getValidatorFromRoute(Route $route): Validator
     {
         $options = $route->getOptions();

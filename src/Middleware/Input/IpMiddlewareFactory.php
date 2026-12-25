@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace LesHttp\Middleware\Input;
 
+use NoDiscard;
 use Psr\Container\ContainerInterface;
 
 final class IpMiddlewareFactory
 {
+    #[NoDiscard]
     public function __invoke(ContainerInterface $container): IpMiddleware
     {
         $config = $container->get('config');

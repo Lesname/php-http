@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\Locale;
 
 use Override;
+use NoDiscard;
 use SplPriorityQueue;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -41,11 +42,13 @@ final class LocaleMiddleware implements MiddlewareInterface
     }
 
     #[Override]
+    #[NoDiscard]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         return $handler->handle($request->withAttribute('useLocale', $this->detectUseLanguage($request)));
     }
 
+    #[NoDiscard]
     private function detectUseLanguage(ServerRequestInterface $request): string
     {
         $header = $request->getHeaderLine('Accept-Language');

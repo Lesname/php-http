@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace LesHttp\Middleware\Response;
 
+use NoDiscard;
 use RuntimeException;
 use Psr\Log\LoggerInterface;
 use Psr\Container\ContainerExceptionInterface;
@@ -19,6 +20,7 @@ final class CorsMiddlewareFactory
      *
      * @psalm-suppress MixedArgumentTypeCoercion array not checked
      */
+    #[NoDiscard]
     public function __invoke(ContainerInterface $container): CorsMiddleware
     {
         $responseFactory = $container->get(ResponseFactoryInterface::class);

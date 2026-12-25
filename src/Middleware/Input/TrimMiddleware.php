@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LesHttp\Middleware\Input;
 
 use Override;
+use NoDiscard;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -13,6 +14,7 @@ use stdClass;
 
 final class TrimMiddleware implements MiddlewareInterface
 {
+    #[NoDiscard]
     #[Override]
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
@@ -32,6 +34,7 @@ final class TrimMiddleware implements MiddlewareInterface
      *
      * @return mixed
      */
+    #[NoDiscard]
     private function trimValue(mixed $value): mixed
     {
         if (is_array($value)) {
@@ -54,6 +57,7 @@ final class TrimMiddleware implements MiddlewareInterface
      *
      * @return array<mixed>
      */
+    #[NoDiscard]
     private function trimArray(array $array): array
     {
         return array_map(
@@ -62,6 +66,7 @@ final class TrimMiddleware implements MiddlewareInterface
         );
     }
 
+    #[NoDiscard]
     private function trimObject(object $object): object
     {
         assert($object instanceof stdClass);
@@ -72,6 +77,7 @@ final class TrimMiddleware implements MiddlewareInterface
     /**
      * @psalm-pure
      */
+    #[NoDiscard]
     private function trimString(string $string): ?string
     {
         $new = str_replace(' ', ' ', $string);
