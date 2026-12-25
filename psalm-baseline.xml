@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<files psalm-version="7.39.0@81e867be53721eb12530d1e42155c5a5263e07a6">
+<files psalm-version="7.52.0@3faa0bb8e358d7d6ffbbbc497bf350ce1093364e">
   <file src="src/Config/ConfigProvider.php">
     <DeprecatedClass>
       <code><![CDATA[ThrottleMiddleware::class]]></code>
@@ -41,7 +41,7 @@
   </file>
   <file src="src/Middleware/AccessControl/Throttle/Parameter/Limit.php">
     <DeprecatedClass>
-      <code><![CDATA[public]]></code>
+      <code><![CDATA[?By]]></code>
     </DeprecatedClass>
   </file>
   <file src="src/Middleware/AccessControl/Throttle/Strategy/AdaptiveThrottleStrategyFactory.php">
@@ -75,8 +75,8 @@
       <code><![CDATA[array<Limit>]]></code>
       <code><![CDATA[array<array{duration: int, points: int, action?: string, by?: By}|Limit>]]></code>
       <code><![CDATA[array<array{duration: int, points: int, action?: string, by?: By}|Limit>]]></code>
-      <code><![CDATA[array|Limit $limit]]></code>
-      <code><![CDATA[array|Limit $limit]]></code>
+      <code><![CDATA[array|Limit]]></code>
+      <code><![CDATA[array|Limit]]></code>
       <code><![CDATA[iterable<Limit>]]></code>
       <code><![CDATA[new Limit(...$limit)]]></code>
     </DeprecatedClass>
@@ -142,11 +142,6 @@
       <code><![CDATA[assert($logger instanceof LoggerInterface)]]></code>
       <code><![CDATA[assert($responseFactory instanceof ResponseFactoryInterface)]]></code>
     </RedundantCondition>
-  </file>
-  <file src="src/Middleware/Route/DispatchMiddleware.php">
-    <TooFewArguments>
-      <code><![CDATA[handle]]></code>
-    </TooFewArguments>
   </file>
   <file src="src/Middleware/Route/DispatchMiddlewareFactory.php">
     <RedundantCondition>
