@@ -73,9 +73,13 @@ final class AuthorizationMiddleware implements MiddlewareInterface
                     ),
                 );
 
+            $code = $request->getAttribute('identity.reference') === null
+                ? 401
+                : 403;
+
             return $this
                 ->responseFactory
-                ->createResponse(403)
+                ->createResponse($code)
                 ->withAddedHeader('content-type', 'application/json')
                 ->withBody($stream);
         }

@@ -170,7 +170,7 @@ final class AuthorizationMiddlewareTest extends TestCase
         $responseFactory
             ->expects(self::once())
             ->method('createResponse')
-            ->with(403)
+            ->with(401)
             ->willReturn($response);
 
         $options = $this->createMock(RouteData::class);
@@ -186,10 +186,14 @@ final class AuthorizationMiddlewareTest extends TestCase
             ->willReturn($options);
 
         $request
-            ->expects(self::once())
+            ->expects(self::exactly(2))
             ->method('getAttribute')
-            ->with('route')
-            ->willReturn($route);
+            ->willReturnMap(
+                [
+                    ['route', null, $route],
+                    ['identity.reference', null, null],
+                ]
+            );
 
         $middleware = new AuthorizationMiddleware(
             $responseFactory,
@@ -263,10 +267,14 @@ final class AuthorizationMiddlewareTest extends TestCase
             ->willReturn($options);
 
         $request
-            ->expects(self::once())
+            ->expects(self::exactly(2))
             ->method('getAttribute')
-            ->with('route')
-            ->willReturn($route);
+            ->willReturnMap(
+                [
+                    ['route', null, $route],
+                    ['identity.reference', null, 'foo'],
+                ]
+            );
 
         $middleware = new AuthorizationMiddleware(
             $responseFactory,
