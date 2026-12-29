@@ -8,21 +8,28 @@ use NoDiscard;
 use LesHttp\Router\Router;
 use LesHttp\Router\RpcRouter;
 use LesHttp\Router\RpcRouterFactory;
+use Nyholm\Psr7\Factory\Psr17Factory;
 use LesHttp\Handler\MiddlewarePipeline;
 use Psr\Http\Server\MiddlewareInterface;
+use Psr\Http\Message\UriFactoryInterface;
 use LesHttp\Middleware\Input\IpMiddleware;
 use Psr\Http\Server\RequestHandlerInterface;
 use LesHttp\Middleware\Input\TrimMiddleware;
+use Psr\Http\Message\StreamFactoryInterface;
+use Psr\Http\Message\RequestFactoryInterface;
 use LesHttp\Handler\MiddlewarePipelineFactory;
 use LesHttp\Middleware\Route\RouterMiddleware;
 use LesHttp\Handler\Parameter\HandlerSettings;
+use Psr\Http\Message\ResponseFactoryInterface;
 use LesHttp\Middleware\Response\CorsMiddleware;
 use LesHttp\Middleware\Route\NoRouteMiddleware;
 use LesHttp\Middleware\Locale\LocaleMiddleware;
 use LesHttp\Middleware\Route\DispatchMiddleware;
 use LesHttp\Middleware\Input\IpMiddlewareFactory;
 use LesHttp\Middleware\Input\ValidationMiddleware;
+use Psr\Http\Message\UploadedFileFactoryInterface;
 use LesHttp\Middleware\Input\Decode\JsonMiddleware;
+use Psr\Http\Message\ServerRequestFactoryInterface;
 use LesHttp\Middleware\Analytics\AnalyticsMiddleware;
 use LesHttp\Middleware\Route\RouterMiddlewareFactory;
 use LesHttp\Middleware\Locale\LocaleMiddlewareFactory;
@@ -85,6 +92,13 @@ final class ConfigProvider
                     Router::class => RpcRouter::class,
 
                     RequestHandlerInterface::class => MiddlewarePipeline::class,
+
+                    RequestFactoryInterface::class => Psr17Factory::class,
+                    ResponseFactoryInterface::class => Psr17Factory::class,
+                    ServerRequestFactoryInterface::class => Psr17Factory::class,
+                    StreamFactoryInterface::class => Psr17Factory::class,
+                    UploadedFileFactoryInterface::class => Psr17Factory::class,
+                    UriFactoryInterface::class => Psr17Factory::class,
                 ],
                 'invokables' => [
                     AnyIdentityAuthorizationConstraint::class => AnyIdentityAuthorizationConstraint::class,
@@ -93,6 +107,8 @@ final class ConfigProvider
                     NoOneAuthorizationConstraint::class => NoOneAuthorizationConstraint::class,
 
                     TrimMiddleware::class => TrimMiddleware::class,
+
+                    Psr17Factory::class => Psr17Factory::class,
                 ],
                 'factories' => [
                     RpcRouter::class => RpcRouterFactory::class,

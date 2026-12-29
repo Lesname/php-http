@@ -11,7 +11,9 @@
     "psr/http-factory": "^1.0.0",
     "psr/log": "^3.0.0",
 
-    "symfony/translation-contracts": "^3.0.0"
+    "nyholm/psr7": "^1.8",
+
+    "symfony/translation-contracts": "^3.0.0",
   },
   "require-dev": {
     "ext-intl": "*",
